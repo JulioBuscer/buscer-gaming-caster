@@ -1,0 +1,15 @@
+# Solo para desarrollar en el equipo propio: sus términos de prueba no permiten usarla en público.
+spring:
+  ai:
+    model:
+      chat: openai
+    openai:
+      base-url: https://integrate.api.nvidia.com/v1
+      api-key: ${NVIDIA_API_KEY}
+      chat:
+        model: ${CASTER_MODEL}
+        max-tokens: 80
+        temperature: 0.9
+        # Un reintento gastaría cuota y llegaría tarde.
+        max-retries: 0
+        timeout: 2500ms

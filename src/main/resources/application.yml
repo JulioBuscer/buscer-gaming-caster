@@ -1,0 +1,103 @@
+spring:
+  application:
+    name: buscer-gaming-caster
+  threads:
+    virtual:
+      enabled: true
+  ai:
+    # Sin perfil no hay IA. Los perfiles 'nvidia' y 'cloudflare' encienden solo el chat.
+    model:
+      chat: none
+      embedding: none
+      image: none
+      moderation: none
+      decision: none
+      audio:
+        speech: none
+        transcription: none
+
+server:
+  port: ${PORT:8081}
+  error:
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+caster:
+  # El juego decide a los 3 segundos: aquí se corta antes para que la respuesta alcance a llegar.
+  deadline: 2500ms
+  max-concurrent: 8
+  projects:
+    buscer-gaming:
+      key: ${CASTER_KEY_BUSCER_GAMING:}
+      # Provisional: se ajusta al medir cuánta cuota gasta el modelo elegido.
+      daily-limit: 200
+      tone: >
+        Eres Buscer, el comentarista de un juego de mesa. Narras con emoción de cronista deportivo,
+        con palabras que entiende un niño y con humor amable.
+      banned-words:
+        # Le hablan a una sola persona, y la frase la leen las dos.
+        - tú
+        - ti
+        - contigo
+        - ganaste
+        - perdiste
+        # Ofensas y temas que no van en un juego para toda la familia.
+        - perdedor
+        - perdedora
+        - tonto
+        - tonta
+        - idiota
+        - estúpido
+        - estúpida
+        - inútil
+        - menso
+        - mensa
+        - matar
+        - mató
+        - muerte
+        - muerto
+        - sangre
+        - odio
+      games:
+        ppote:
+          about: >
+            Piedra, papel o tijeras con cartas que también tienen un elemento. Los dos muestran su
+            carta a la vez. Se gana por el gesto y por el elemento: agua vence a fuego, fuego vence a
+            planta y planta vence a agua; neutro no vence ni pierde. Quien pierde la ronda roba
+            cartas. Gana la partida quien se queda sin cartas.
+          facts:
+            winnerGesture: { values: [piedra, papel, tijeras] }
+            winnerElement: { values: [agua, fuego, planta, neutro] }
+            loserGesture: { values: [piedra, papel, tijeras] }
+            loserElement: { values: [agua, fuego, planta, neutro] }
+            winnerCards: { min: 0, max: 12 }
+            loserCards: { min: 0, max: 12 }
+            ties: { min: 3, max: 99 }
+          moments:
+            critico:
+              big: true
+              situation: >-
+                Golpe crítico: {winnerGesture} de {winnerElement} venció a {loserGesture} de
+                {loserElement} con el gesto y también con el elemento. Quien perdió roba 2 cartas.
+            remontada:
+              situation: >-
+                Remontada: quien tenía más cartas ganó la ronda con {winnerGesture} de {winnerElement}
+                contra {loserGesture} de {loserElement} y ahora va adelante, {winnerCards} cartas
+                contra {loserCards}.
+            ultima:
+              situation: >-
+                Momento tenso: a alguien le queda una sola carta en la mano y está a punto de ganar la
+                partida. La ronda fue {winnerGesture} de {winnerElement} contra {loserGesture} de
+                {loserElement}.
+            empates:
+              situation: "Van {ties} empates seguidos. Nadie logra ganarle al otro."
+            final:
+              big: true
+              situation: >-
+                Se acabó la partida: alguien se quedó sin cartas y ganó. La última jugada fue
+                {winnerGesture} de {winnerElement} contra {loserGesture} de {loserElement}.

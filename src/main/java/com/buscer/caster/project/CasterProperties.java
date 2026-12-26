@@ -1,0 +1,69 @@
+package com.buscer.caster.project;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.DefaultValue;
+import org.springframework.validation.annotation.Validated;
+
+/**
+ * Todo lo que cambia entre proyectos vive aquí: agregar un juego es agregar configuración.
+ *
+ * @param deadline cuánto se espera a la IA antes de rendirse
+ * @param maxConcurrent llamadas a la IA al mismo tiempo, entre todos los proyectos
+ */
+@Validated
+@ConfigurationProperties("caster")
+public record CasterProperties(@NotNull Duration deadline, @Positive int maxConcurrent,
+		@NotEmpty Map<String, @Valid Project> projects) {
+
+	/**
+	 * @param key clave que manda el proyecto; vacía lo deja apagado
+	 * @param dailyLimit comentarios de IA al día
+	 * @param tone cómo habla el personaje
+	 * @param bannedWords palabras que nunca salen, sin importar acentos ni mayúsculas
+	 */
+	public record Project(@DefaultValue("") String key, @Positive int dailyLimit, @NotBlank String tone,
+			@DefaultValue List<String> bannedWords, @NotEmpty Map<String, @Valid Game> games) {
+	}
+
+	/** @param about las reglas del juego en pocas frases, para que la IA sepa qué narra */
+	public record Game(@NotBlank String about, @DefaultValue Map<String, Fact> facts,
+			@NotEmpty Map<String, @Valid Moment> moments) {
+	}
+
+	/** Un dato permitido: uno de {@code values} o un número entre {@code min} y {@code max}. */
+	public record Fact(@DefaultValue List<String> values, Integer min, Integer max) {
+
+		public Fact {
+			if (values.isEmpty() == (min == null || max == null)) {
+				throw new IllegalArgumentException("Un dato lleva 'values' o lleva 'min' y 'max'");
+			}
+		}
+
+		boolean accepts(Object value) {
+			return switch (value) {
+				case String text -> values.contains(text);
+				case Integer number -> values.isEmpty() && number >= min && number <= max;
+				case null, default -> false;
+			};
+		}
+
+	}
+
+	/**
+	 * @param big los momentos grandes conservan cuota cuando el día se está acabando
+	 * @param situation lo que pasó, con los datos entre llaves
+	 */
+	public record Moment(@DefaultValue("false") boolean big, @NotBlank String situation) {
+	}
+
+}
