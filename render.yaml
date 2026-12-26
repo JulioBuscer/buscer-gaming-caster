@@ -1,0 +1,20 @@
+# Las claves se escriben en el panel de Render, nunca aquí.
+services:
+  - type: web
+    name: buscer-gaming-caster
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: cloudflare
+      - key: CASTER_MODEL
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      # La misma clave va en el servidor de salas.
+      - key: CASTER_KEY_BUSCER_GAMING
+        generateValue: true

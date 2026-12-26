@@ -4,7 +4,7 @@ Comentarista con IA para videojuegos. Un juego le cuenta qué acaba de pasar («
 
 **Estado:** en desarrollo. El servicio funciona y está probado con una IA simulada; todavía no está publicado.
 
-Java 21 · Spring Boot 4 · Spring AI 2 · Resilience4j · JUnit 5
+Java 25 · Spring Boot 4 · Spring AI 2 · Resilience4j · JUnit 5
 
 ## El problema
 
@@ -41,7 +41,7 @@ Decisiones que vale la pena explicar:
 
 ## Probarlo
 
-Solo hace falta un JDK 21 o posterior.
+Solo hace falta un JDK 25 o posterior.
 
 ```bash
 ./mvnw verify                                              # pruebas, sin internet ni cuota

@@ -17,6 +17,18 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
           cache: maven
       - run: ./mvnw --batch-mode verify
+
+  imagen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --tag caster .
+      - name: Arranca con 512 MB y responde
+        run: |
+          docker run --detach --name caster --memory 512m --publish 8081:8081 caster
+          curl --silent --show-error --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8081/actuator/health
+          docker stats --no-stream caster
