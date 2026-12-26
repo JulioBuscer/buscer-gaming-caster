@@ -67,6 +67,7 @@ Con una IA de verdad, elige un perfil y sus variables de entorno:
 
 | Perfil       | Uso                              | Variables                                                       |
 | ------------ | -------------------------------- | --------------------------------------------------------------- |
+| `ollama`     | Afinar frases en tu equipo       | Ninguna; `CASTER_MODEL` si no usas `gemma3:12b`                 |
 | `nvidia`     | Solo desarrollo, en tu equipo    | `NVIDIA_API_KEY`, `CASTER_MODEL`                                |
 | `cloudflare` | Público                          | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `CASTER_MODEL` |
 

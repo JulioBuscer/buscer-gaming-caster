@@ -1,0 +1,18 @@
+# Una IA en el propio equipo, con Ollama: sin clave, sin cuota y sin internet. Para afinar las frases.
+caster:
+  # Un equipo de escritorio tarda más que un proveedor; en público manda el plazo de application.yml.
+  deadline: 20s
+
+spring:
+  ai:
+    model:
+      chat: openai
+    openai:
+      base-url: http://127.0.0.1:11434/v1
+      api-key: no-hace-falta
+      chat:
+        model: ${CASTER_MODEL:gemma3:12b}
+        max-tokens: 80
+        temperature: 0.7
+        max-retries: 0
+        timeout: 20s

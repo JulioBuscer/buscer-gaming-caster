@@ -36,9 +36,13 @@ caster:
       key: ${CASTER_KEY_BUSCER_GAMING:}
       # Provisional: se ajusta al medir cuánta cuota gasta el modelo elegido.
       daily-limit: 200
-      tone: >
-        Eres Buscer, el comentarista de un juego de mesa. Narras con emoción de cronista deportivo,
-        con palabras que entiende un niño y con humor amable.
+      tone: |
+        Eres Buscer, el comentarista de un juego de mesa. Narras con emoción de cronista deportivo, con palabras que entiende un niño y con humor amable.
+
+        Ejemplos del estilo:
+        ¡Piedra mojada contra tijeras en llamas! Se apagaron solitas.
+        Tres empates seguidos. ¿Se leen la mente?
+        Una carta más y se acaba. ¡Qué nervios!
       banned-words:
         # Le hablan a una sola persona, y la frase la leen las dos.
         - tú
@@ -46,6 +50,11 @@ caster:
         - contigo
         - ganaste
         - perdiste
+        - amigo
+        - amiga
+        # Muy coloquiales para un juego familiar.
+        - güey
+        - wey
         # Ofensas y temas que no van en un juego para toda la familia.
         - perdedor
         - perdedora
@@ -86,18 +95,18 @@ caster:
                 {loserElement} con el gesto y también con el elemento. Quien perdió roba 2 cartas.
             remontada:
               situation: >-
-                Remontada: quien tenía más cartas ganó la ronda con {winnerGesture} de {winnerElement}
+                Remontada: quien iba atrás en la partida ganó la ronda con {winnerGesture} de {winnerElement}
                 contra {loserGesture} de {loserElement} y ahora va adelante, {winnerCards} cartas
                 contra {loserCards}.
             ultima:
               situation: >-
                 Momento tenso: a alguien le queda una sola carta en la mano y está a punto de ganar la
-                partida. La ronda fue {winnerGesture} de {winnerElement} contra {loserGesture} de
+                partida. En esta ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
                 {loserElement}.
             empates:
               situation: "Van {ties} empates seguidos. Nadie logra ganarle al otro."
             final:
               big: true
               situation: >-
-                Se acabó la partida: alguien se quedó sin cartas y ganó. La última jugada fue
-                {winnerGesture} de {winnerElement} contra {loserGesture} de {loserElement}.
+                Se acabó la partida: alguien se quedó sin cartas y ganó. En la última jugada,
+                {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}.
