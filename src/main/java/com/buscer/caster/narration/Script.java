@@ -24,6 +24,7 @@ public record Script(String character, String situation) {
 			- Que suene bien no basta: si al leerla despacio no dice nada, escribe algo más sencillo.
 			- Español de México sencillo y correcto. Sin groserías.
 			- Habla de lo que acaba de pasar, sin inventar datos.
+			- No supongas si quien juega es hombre o mujer: «te quemaste sin ayuda», no «te quemaste tú solo».
 			- No insultes a nadie. Sin emojis, comillas, saludos ni explicaciones.
 			""";
 
