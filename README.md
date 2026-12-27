@@ -12,7 +12,7 @@ Una IA gratuita es una dependencia lenta, limitada y que falla. En un juego, ade
 
 | Si…                                       | Entonces…                                                              |
 | ----------------------------------------- | ---------------------------------------------------------------------- |
-| La IA tarda más de 2.5 segundos           | Se corta la llamada y se responde `TIMEOUT`                            |
+| La IA tarda más de 3.5 segundos           | Se corta la llamada y se responde `TIMEOUT`                            |
 | La IA falla seguido                       | Se deja de llamar un minuto (`PAUSED`) y luego se prueba con una sola  |
 | Hay demasiadas llamadas a la vez          | Se responde `BUSY` sin hacer fila: una frase tardía no sirve           |
 | Se gastó el 80 % de la cuota del día      | Solo se comentan los momentos grandes; al llegar al 100 %, `QUOTA`     |

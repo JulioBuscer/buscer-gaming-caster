@@ -28,8 +28,8 @@ management:
         include: health
 
 caster:
-  # El juego decide a los 3 segundos: aquí se corta antes para que la respuesta alcance a llegar.
-  deadline: 2500ms
+  # El juego decide a los 4 segundos, lo que dura la animación de la ronda: aquí se corta antes para que la respuesta alcance a llegar.
+  deadline: 3500ms
   max-concurrent: 8
   projects:
     buscer-gaming:
