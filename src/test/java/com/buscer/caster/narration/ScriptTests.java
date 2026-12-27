@@ -17,7 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class ScriptTests {
 
-	private static final Situation TIE = new Situation("juego", "empate", false, "Un juego.", "Empate.", null, false);
+	private static final Situation TIE = new Situation("juego", "empate", false, "Un juego.", "Empate.", null, Map.of(), false);
 
 	private final ProjectProfile project = project(List.of("Con ironía.", "Con sorpresa."));
 
@@ -33,9 +33,22 @@ class ScriptTests {
 	}
 
 	@Test
-	void conTemasALaMitadLeTocaUnGuino() {
-		assertThat(styles(new Voice(null, List.of("cine")))).contains("Con ironía.", "Con sorpresa.",
-				"Haz un guiño a el final.");
+	void conTemasAVecesLeTocaUnGuinoQueCuadre() {
+		Voice cinema = new Voice(null, List.of("cine"));
+		Situation won = new Situation("juego", "gana", false, "Un juego.", "Ganó.", null,
+				Map.of("gana", "Buscer", "pierde", "la persona"), false);
+
+		assertThat(styles(cinema)).containsOnly("Con ironía.", "Con sorpresa.", "Haz un guiño a el final abierto.");
+		assertThat(styles(cinema, won)).containsOnly("Con ironía.", "Con sorpresa.",
+				"Haz un guiño a el final de la persona.");
+	}
+
+	@Test
+	void sacaLaFraseDeLaRespuesta() {
+		assertThat(Script.phraseIn("IDEA: se confió.\nFRASE: Eso ya venía con leña.")).isEqualTo("Eso ya venía con leña.");
+		assertThat(Script.phraseIn("Idea: se confió. Frase: Uy.")).isEqualTo("Uy.");
+		assertThat(Script.phraseIn("Uy, eso dolió.")).isEqualTo("Uy, eso dolió.");
+		assertThat(Script.phraseIn("IDEA: se confió y luego")).isEmpty();
 	}
 
 	@Test
@@ -56,8 +69,8 @@ class ScriptTests {
 
 	@Test
 	void diceQuienLaLee() {
-		Situation solo = new Situation("juego", "final", true, "Un juego.", "Final.", Outcome.GANA, false);
-		Situation named = new Situation("juego", "final", true, "Un juego.", "Final.", null, true);
+		Situation solo = new Situation("juego", "final", true, "Un juego.", "Final.", Outcome.GANA, Map.of(), false);
+		Situation named = new Situation("juego", "final", true, "Un juego.", "Final.", null, Map.of(), true);
 
 		assertThat(script(this.project, TIE, "a", Voice.DEFAULT).character()).endsWith("nunca de «tú» ni «te».");
 		assertThat(script(this.project, solo, "a", Voice.DEFAULT).character()).contains("eres el rival");
@@ -65,8 +78,12 @@ class ScriptTests {
 	}
 
 	private List<String> styles(Voice voice) {
+		return styles(voice, TIE);
+	}
+
+	private List<String> styles(Voice voice, Situation situation) {
 		return IntStream.range(0, 40)
-			.mapToObj((i) -> script(this.project, TIE, "jugada-" + i, voice).situation())
+			.mapToObj((i) -> script(this.project, situation, "jugada-" + i, voice).situation())
 			.map((text) -> text.substring(text.indexOf("Esta vez: ") + "Esta vez: ".length()))
 			.distinct()
 			.toList();

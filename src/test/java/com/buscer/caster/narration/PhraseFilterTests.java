@@ -78,7 +78,7 @@ class PhraseFilterTests {
 	}
 
 	private static Situation situation(Outcome outcome, boolean named) {
-		return new Situation("juego", "final", true, "Un juego.", "Final.", outcome, named);
+		return new Situation("juego", "final", true, "Un juego.", "Final.", outcome, Map.of(), named);
 	}
 
 	@Test

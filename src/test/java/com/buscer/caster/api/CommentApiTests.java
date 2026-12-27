@@ -79,7 +79,7 @@ class CommentApiTests {
 			.andExpect(jsonPath("$.text").value("¡Piedra mojada contra tijeras en llamas!"))
 			.andExpect(jsonPath("$.reason").doesNotExist());
 		assertThat(asked.get().situation()).contains("quien ganó la ronda jugó piedra de agua y quien la perdió jugó tijeras de fuego");
-		assertThat(asked.get().character()).contains("Buscer", "12 palabras");
+		assertThat(asked.get().character()).contains("Buscer", "de 5 a 15 palabras");
 	}
 
 	@Test

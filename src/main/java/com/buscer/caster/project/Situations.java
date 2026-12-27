@@ -52,9 +52,12 @@ public class Situations {
 			throw new UnknownSituationException("Momento desconocido");
 		}
 		String notes = checkedNotes(game, facts);
+		boolean won = wasWon(game, facts);
 		Outcome outcome = (facts.get(VERSUS) instanceof String note) ? Outcome.of(note) : null;
+		Map<String, String> sides = Sides.of(outcome, won);
 		return new Situation(gameId, momentId, moment.big(), game.about(),
-				story(game, moment, facts, outcome) + recall(game, history) + notes, outcome, facts.containsKey(NAMES));
+				story(game, moment, facts, sides) + recall(game, history) + notes, outcome, sides,
+				facts.containsKey(NAMES));
 	}
 
 	/** Los datos que faltan por declarar en una plantilla. Los lados los pone {@link Sides}. */
@@ -79,12 +82,15 @@ public class Situations {
 		return notes.toString();
 	}
 
-	private static String story(Game game, Moment moment, Map<String, Object> facts, Outcome outcome) {
-		boolean won = !game.round().isEmpty() && facts.keySet().containsAll(factsIn(game.round()));
+	private static boolean wasWon(Game game, Map<String, Object> facts) {
+		return !game.round().isEmpty() && facts.keySet().containsAll(factsIn(game.round()));
+	}
+
+	private static String story(Game game, Moment moment, Map<String, Object> facts, Map<String, String> sides) {
 		Map<String, Object> values = new HashMap<>(facts);
-		values.putAll(Sides.of(outcome, won));
+		values.putAll(sides);
 		List<String> parts = new ArrayList<>();
-		if (won) {
+		if (wasWon(game, facts)) {
 			parts.add(fill(game.round(), values));
 		}
 		parts.add(fill(moment.situation(), values));

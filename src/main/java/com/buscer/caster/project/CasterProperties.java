@@ -44,7 +44,8 @@ public record CasterProperties(@NotNull Duration deadline, @Positive int maxConc
 
 	/**
 	 * @param teasing instrucción de cada nivel de carrilla
-	 * @param references guiños por tema
+	 * @param references guiños por tema, con su explicación; los que llevan {@code {gana}} o {@code {pierde}}
+	 * son para cuando alguien ganó, y los demás, para los empates
 	 * @param hint cómo se pide un guiño, con {@code {tema}} para el que toque
 	 */
 	public record Voices(@DefaultValue Map<String, String> teasing,

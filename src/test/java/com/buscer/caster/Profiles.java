@@ -14,7 +14,7 @@ import com.buscer.caster.project.CasterProperties.Voices;
 /** Configuración pequeña para las pruebas. */
 public final class Profiles {
 
-	public static final Voices VOICES = new Voices(Map.of("suave", "Sé suave."), Map.of("cine", List.of("el final")),
+	public static final Voices VOICES = new Voices(Map.of("suave", "Sé suave."), Map.of("cine", List.of("el final de {pierde}", "el final abierto")),
 			"Haz un guiño a {tema}.");
 
 	private Profiles() {

@@ -8,8 +8,8 @@ spring:
       api-key: ${NVIDIA_API_KEY}
       chat:
         model: ${CASTER_MODEL}
-        max-tokens: 80
-        temperature: 0.9
+        max-tokens: 120
+        temperature: 0.7
         # Un reintento gastaría cuota y llegaría tarde.
         max-retries: 0
         timeout: 2500ms

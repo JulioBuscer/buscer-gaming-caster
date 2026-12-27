@@ -47,7 +47,8 @@ public class PhraseFilter {
 	 * empieza como otra de esta partida o si dice que ganó quien perdió.
 	 */
 	public Optional<String> clean(String raw, ProjectProfile project, Situation situation, List<String> said) {
-		return clean(raw, project, situation)
+		return Optional.ofNullable(raw)
+			.flatMap((answer) -> clean(Script.phraseIn(answer), project, situation))
 			.filter((phrase) -> said.stream().noneMatch((before) -> opening(before).equals(opening(phrase))));
 	}
 
@@ -56,7 +57,7 @@ public class PhraseFilter {
 	}
 
 	private Optional<String> clean(String raw, ProjectProfile project, Situation situation) {
-		boolean named = situation.named() && raw != null && NAME.matcher(raw).find();
+		boolean named = situation.named() && NAME.matcher(raw).find();
 		Words words = project.words();
 		List<String> banned = new ArrayList<>(words.banned());
 		banned.addAll(words.overused());

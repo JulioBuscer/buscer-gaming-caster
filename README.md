@@ -37,6 +37,7 @@ petición → clave del proyecto → datos permitidos → ¿ya la respondí? →
 Decisiones que vale la pena explicar:
 
 - **Quedarse callado es una respuesta normal (200), no un error.** El juego pone una frase propia o nada.
+- **Primero la idea y luego la frase.** La IA escribe en un renglón qué pasó y por qué da risa, y en otro la frase. Solo sale la segunda. Sin ese paso escribía frases que sonaban bien y no decían nada.
 - **Sin reintentos.** El segundo intento llegaría tarde y gastaría el doble de cuota.
 - **El proveedor es configuración.** `Narrator` no sabe quién responde; cambiar de proveedor es cambiar de perfil.
 - **Sin base de datos.** La cuota se cuenta en memoria y se reinicia con el servicio; el proveedor tiene su propio tope.

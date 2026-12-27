@@ -42,7 +42,7 @@ class SpringAiNarratorTests {
 		assertThat(this.narrator.narrate(new Script("Eres Buscer", "Golpe crítico"))).isEqualTo("¡Qué jugada!");
 		assertThat(provider.authorization).hasValue("Bearer clave-de-prueba");
 		assertThat(provider.body.get()).contains("Eres Buscer", "Golpe crítico", "modelo-de-prueba")
-			.containsPattern("\"max_tokens\"\\s*:\\s*80");
+			.containsPattern("\"max_tokens\"\\s*:\\s*120");
 	}
 
 	@Test

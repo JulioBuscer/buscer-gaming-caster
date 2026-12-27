@@ -12,6 +12,12 @@ import com.buscer.caster.project.CasterProperties.Voices;
 public record ProjectProfile(String id, int dailyLimit, String tone, List<String> styles, Voices voices,
 		Words words, Map<String, Game> games) {
 
+	private static final int HINT_EVERY = 3;
+
+	private static final String WINNER = "{gana}";
+
+	private static final String LOSER = "{pierde}";
+
 	/**
 	 * Las palabras que se vigilan en cada frase.
 	 *
@@ -43,19 +49,26 @@ public record ProjectProfile(String id, int dailyLimit, String tone, List<String
 	}
 
 	/**
-	 * Cómo decir esta frase: si se escogieron temas, la mitad de las veces es un guiño a uno. Sale del
-	 * identificador: repetir la petición pide lo mismo.
+	 * Cómo decir esta frase: si se escogieron temas, una de cada tres veces es un guiño a uno que
+	 * cuadre con lo que pasó. Sale del identificador: repetir la petición pide lo mismo.
 	 */
-	public Optional<String> styleFor(String id, Voice voice) {
+	public Optional<String> styleFor(String id, Voice voice, Situation situation) {
 		int turn = Math.floorMod(id.hashCode(), 1_000_003);
 		List<String> hints = voice.references()
 			.stream()
 			.flatMap((topic) -> this.voices.references().get(topic).stream())
+			.filter((hint) -> hint.contains(WINNER) || hint.contains(LOSER) ? situation.decided() : !situation.decided())
 			.toList();
-		if (!hints.isEmpty() && turn % 2 == 0) {
-			return Optional.of(this.voices.hint().replace("{tema}", hints.get(turn / 2 % hints.size())));
+		if (!hints.isEmpty() && turn % HINT_EVERY == 0) {
+			String hint = hints.get(turn / HINT_EVERY % hints.size());
+			return Optional.of(this.voices.hint().replace("{tema}", withSides(hint, situation.sides())));
 		}
-		return this.styles.isEmpty() ? Optional.empty() : Optional.of(this.styles.get(turn / 2 % this.styles.size()));
+		return this.styles.isEmpty() ? Optional.empty()
+				: Optional.of(this.styles.get(turn / HINT_EVERY % this.styles.size()));
+	}
+
+	private static String withSides(String hint, Map<String, String> sides) {
+		return hint.replace(WINNER, sides.getOrDefault("gana", "")).replace(LOSER, sides.getOrDefault("pierde", ""));
 	}
 
 }

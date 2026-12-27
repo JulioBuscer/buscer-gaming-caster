@@ -8,8 +8,8 @@ spring:
       api-key: ${CLOUDFLARE_API_TOKEN}
       chat:
         model: ${CASTER_MODEL}
-        max-tokens: 80
-        temperature: 0.9
+        max-tokens: 120
+        temperature: 0.7
         # Algunos modelos, como Gemma 4, razonan antes de contestar y no llegan a tiempo.
         # Los corchetes conservan el guion bajo de cada nombre.
         extra-body:
