@@ -116,7 +116,7 @@ class CommentApiTests {
 	void contraLaIaSabeElNivelYLeHablaDeTu() throws Exception {
 		answer.set("{perdedor}, te ganó la más fácil.");
 		String facts = FACTS.replace("}", ",\"versus\":\"pierde-facil\",\"names\":\"perdedor\"}");
-		send(body(newId(), "ppote", "critico", facts)).andExpect(jsonPath("$.text").value(answer.get()));
+		send(body("con-apodo-0", "ppote", "critico", facts)).andExpect(jsonPath("$.text").value(answer.get()));
 		assertThat(asked.get().situation()).contains("nivel más fácil", "escribe {perdedor}");
 		assertThat(asked.get().character()).contains("eres el rival");
 	}

@@ -29,7 +29,7 @@ public class Situations {
 	static final String VERSUS = "versus";
 
 	/** Nota que permite usar apodos. */
-	static final String NAMES = "names";
+	public static final String NAMES = "names";
 
 	private static final String GOES_ON = "La partida todavía no termina.";
 

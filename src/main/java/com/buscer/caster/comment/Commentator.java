@@ -47,8 +47,10 @@ public class Commentator {
 
 	public Comment comment(ProjectProfile project, Play play) {
 		project.requireKnown(play.voice());
-		Situation situation = this.situations.describe(project, play.game(), play.moment(), play.facts(),
-				play.history());
+		// Se revisa completa, con sus apodos, antes de quitarle nada.
+		this.situations.describe(project, play.game(), play.moment(), play.facts(), play.history());
+		Situation situation = this.situations.describe(project, play.game(), play.moment(),
+				play.namingSometimes().facts(), play.history());
 		return this.recent.once(project.id() + "/" + play.id(), () -> {
 			long start = System.nanoTime();
 			Comment comment = narrate(project, situation, play);

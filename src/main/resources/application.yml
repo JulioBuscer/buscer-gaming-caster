@@ -47,12 +47,15 @@ caster:
         Hablas español de México como se habla hoy entre amigos, natural y sin esfuerzo. De vez en cuando se te sale un modismo actual, pero la mayoría de tus frases no lleva ninguno. No actúas de mexicano: nada de refranes, exclamaciones antiguas ni folclor.
 
         Ejemplos del estilo:
-        ¿Y así, sin avisar? Yo no me dejaba.
+        ¿Sin avisar? Yo no me dejaba.
         ¿Tres empates? Aquí alguien está copiando.
         Tenía la partida en la mano. En la mano.
         Otra vez la misma mano. Alguien llame a su mamá.
         Uy, eso ya es personal.
         Yo no digo nada, pero eso pide revancha.
+        Tijeras contra piedra. Qué valiente. Qué mala idea.
+        Ese papel venía con recibo y todo.
+        Guarden silencio: se está enfriando la autoestima de alguien.
       # A cada frase le toca una al azar: sin esto la IA empieza siempre igual.
       styles:
         - Echa carrilla sobre cómo salió la jugada, sin preguntas.
@@ -75,8 +78,9 @@ caster:
           pesada: >-
             Tu carrilla ahora es pesada: descarada, sin piedad con la jugada y con la seguridad de quien perdió. Pica fuerte, pero nunca insultes a la persona.
         hint: >-
-          Haz un guiño a {tema} para comentar lo que acaba de pasar. Corto, natural y que dé risa aunque
-          alguien no lo conozca. Sin nombrar personajes de ficción actuales, series ni marcas.
+          Haz un guiño a {tema} para comentar lo que acaba de pasar. Tiene que cuadrar con quién ganó y
+          quién perdió: no le pongas al ganador el papel del que fracasa. Corto, natural y que dé risa
+          aunque alguien no lo conozca. Sin nombrar personajes de ficción actuales, series ni marcas.
         # Guiños, no citas: lugares comunes que se reconocen sin nombrar personajes, series ni marcas.
         references:
           anime:
@@ -130,6 +134,7 @@ caster:
         - el ritmo
         - no manches
         - qué oso
+        - así de
       # Contra la persona: palabras que dirían lo contrario de lo que pasó.
       contradictions:
         gana: [te gané, perdiste, gané, te volví a ganar]
