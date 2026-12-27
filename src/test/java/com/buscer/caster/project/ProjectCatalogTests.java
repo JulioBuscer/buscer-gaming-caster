@@ -40,7 +40,7 @@ class ProjectCatalogTests {
 	@Test
 	void noArrancaSiUnMomentoUsaUnDatoSinDeclarar() {
 		Game game = new Game("Juego", Map.of(), Map.of("m", new Moment(false, "Gana {quien}.")));
-		Project project = new Project("x", 1, "Tono", List.of(), Map.of("juego", game));
+		Project project = new Project("x", 1, "Tono", List.of(), List.of(), Map.of("juego", game));
 		assertThatIllegalStateException().isThrownBy(() -> catalog(Map.of("a", project)))
 			.withMessageContaining("quien");
 	}

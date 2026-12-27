@@ -12,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class PhraseFilterTests {
 
-	private static final List<String> BANNED = List.of("tú", "estúpido");
+	private static final List<String> BANNED = List.of("tú", "estúpido", "la sopa");
 
 	private final PhraseFilter filter = new PhraseFilter();
 
@@ -34,7 +34,7 @@ class PhraseFilterTests {
 	@NullAndEmptySource
 	@ValueSource(strings = { "Va.", "¡Qué jugada! 🔥", "**¡Qué jugada!**", "<think>a ver</think> ¡Qué jugada!",
 			"Primera línea\nsegunda línea", "Más en www.ejemplo.com", "Entra a ejemplo.com ya", "すごい一手でした、本当に",
-			"¡Esa la ganaste TÚ!", "Qué estupido movimiento" })
+			"¡Esa la ganaste TÚ!", "Nadie suelta la sopa.", "Qué estupido movimiento" })
 	void descartaLoRaro(String raw) {
 		assertThat(this.filter.clean(raw, BANNED)).isEmpty();
 	}

@@ -16,9 +16,10 @@ public record Script(String character, String situation) {
 			- Te leen los dos jugadores: no le hables a uno solo ni insultes a nadie.
 			- Sin emojis, comillas, saludos ni explicaciones.""";
 
-	public static Script of(ProjectProfile project, Situation situation) {
+	public static Script of(ProjectProfile project, Situation situation, String id) {
+		String style = project.styleFor(id).map((text) -> "\n\nEsta vez: " + text).orElse("");
 		return new Script(project.tone().strip() + "\n\nEl juego: " + situation.about().strip() + "\n" + RULES,
-				situation.text());
+				situation.text() + style);
 	}
 
 }

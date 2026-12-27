@@ -46,7 +46,7 @@ public class Commentator {
 		Situation situation = this.situations.describe(project, game, moment, facts);
 		return this.recent.once(project.id() + "/" + id, () -> {
 			long start = System.nanoTime();
-			Comment comment = narrate(project, situation);
+			Comment comment = narrate(project, situation, id);
 			log.info("{}/{}/{}: {} en {} ms", project.id(), game, moment,
 					comment.reason() == null ? comment.status() : comment.reason(),
 					(System.nanoTime() - start) / 1_000_000);
@@ -54,12 +54,12 @@ public class Commentator {
 		});
 	}
 
-	private Comment narrate(ProjectProfile project, Situation situation) {
+	private Comment narrate(ProjectProfile project, Situation situation, String id) {
 		if (!this.budget.take(project.id(), project.dailyLimit(), situation.big())) {
 			return Comment.silent(Reason.QUOTA);
 		}
 		try {
-			String raw = this.narrator.narrate(Script.of(project, situation));
+			String raw = this.narrator.narrate(Script.of(project, situation, id));
 			return this.filter.clean(raw, project.bannedWords())
 				.map(Comment::spoken)
 				.orElseGet(() -> Comment.silent(Reason.FILTERED));

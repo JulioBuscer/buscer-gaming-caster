@@ -29,10 +29,12 @@ public record CasterProperties(@NotNull Duration deadline, @Positive int maxConc
 	 * @param key clave que manda el proyecto; vacía lo deja apagado
 	 * @param dailyLimit comentarios de IA al día
 	 * @param tone cómo habla el personaje
+	 * @param styles maneras de decirlo; a cada comentario le toca una
 	 * @param bannedWords palabras que nunca salen, sin importar acentos ni mayúsculas
 	 */
 	public record Project(@DefaultValue("") String key, @Positive int dailyLimit, @NotBlank String tone,
-			@DefaultValue List<String> bannedWords, @NotEmpty Map<String, @Valid Game> games) {
+			@DefaultValue List<String> styles, @DefaultValue List<String> bannedWords,
+			@NotEmpty Map<String, @Valid Game> games) {
 	}
 
 	/** @param about las reglas del juego en pocas frases, para que la IA sepa qué narra */
