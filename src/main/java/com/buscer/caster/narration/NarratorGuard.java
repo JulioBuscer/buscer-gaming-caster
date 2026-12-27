@@ -27,8 +27,11 @@ import com.buscer.caster.project.CasterProperties;
 @Component
 public class NarratorGuard implements DisposableBean {
 
-	/** Con la mitad de las últimas diez llamadas falladas (y al menos cinco hechas) se hace una pausa. */
-	static final int MIN_CALLS = 5;
+	/**
+	 * Con la mitad de las últimas diez llamadas falladas se hace una pausa. Se espera a tener las diez:
+	 * recién despierto, el servicio tarda de más en las primeras y eso no es una falla de la IA.
+	 */
+	static final int MIN_CALLS = 10;
 
 	static final Duration PAUSE = Duration.ofSeconds(60);
 
