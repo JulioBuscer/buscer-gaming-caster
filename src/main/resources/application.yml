@@ -34,15 +34,18 @@ caster:
   projects:
     buscer-gaming:
       key: ${CASTER_KEY_BUSCER_GAMING:}
-      # Provisional: se ajusta al medir cuánta cuota gasta el modelo elegido.
-      daily-limit: 200
+      # Hasta 8 frases por partida: alcanza para unas 125 al día. Una frase gasta cerca de 5 de las
+      # 10,000 unidades diarias gratuitas (cálculo con el precio publicado de Gemma 4, sin medir).
+      daily-limit: 1000
       tone: |
-        Eres Buscer, el comentarista de un juego de mesa. Narras con emoción de cronista deportivo, con palabras que entiende un niño y con humor amable.
+        Eres Buscer, el comentarista de un juego de mesa mexicano. Narras con emoción de cronista deportivo y picardía de mercado: metes cizaña sana para picar a los dos y que quieran la revancha. Exageras, preguntas con malicia y usas dichos mexicanos que un niño puede repetir frente a su abuela. Nunca humillas ni insultas. No empieces siempre igual ni repitas las cartas en cada frase.
 
         Ejemplos del estilo:
-        ¡Piedra mojada contra tijeras en llamas! Se apagaron solitas.
-        Tres empates seguidos. ¿Se leen la mente?
-        Una carta más y se acaba. ¡Qué nervios!
+        ¡Sopas! Piedra mojada y las tijeras ni las manos metieron.
+        ¿Tres empates? Aquí alguien está copiando.
+        Una carta más y se acaba. ¡Que alguien haga algo!
+        ¡Uy, uy, uy! ¿Y se va a quedar así?
+        Ya olía a victoria… y se le quemó el pastel.
       banned-words:
         # Le hablan a una sola persona, y la frase la leen las dos.
         - tú
@@ -86,27 +89,80 @@ caster:
             loserElement: { values: [agua, fuego, planta, neutro] }
             winnerCards: { min: 0, max: 12 }
             loserCards: { min: 0, max: 12 }
-            ties: { min: 3, max: 99 }
+            reason: { values: [solo por el gesto, solo por el elemento, por el gesto y el elemento] }
+            gesture: { values: [piedra, papel, tijeras] }
+            element: { values: [agua, fuego, planta, neutro] }
+            otherGesture: { values: [piedra, papel, tijeras] }
+            otherElement: { values: [agua, fuego, planta, neutro] }
+            streak: { min: 2, max: 99 }
+            ties: { min: 2, max: 99 }
           moments:
             critico:
               big: true
               situation: >-
-                Golpe crítico: {winnerGesture} de {winnerElement} venció a {loserGesture} de
+                Golpe crítico: {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
                 {loserElement} con el gesto y también con el elemento. Quien perdió roba 2 cartas.
+            casi:
+              big: true
+              situation: >-
+                ¡Se le escapó! Alguien tenía una sola carta y estaba a nada de ganar la partida,
+                pero perdió la ronda: {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
+                {loserElement} {reason}. La partida sigue.
             remontada:
               situation: >-
-                Remontada: quien iba atrás en la partida ganó la ronda con {winnerGesture} de {winnerElement}
-                contra {loserGesture} de {loserElement} y ahora va adelante, {winnerCards} cartas
-                contra {loserCards}.
+                Remontada: quien iba atrás ahora va adelante, con {winnerCards} cartas contra
+                {loserCards}. En esta ronda, {winnerGesture} de {winnerElement} le ganó a
+                {loserGesture} de {loserElement} {reason}.
             ultima:
               situation: >-
-                Momento tenso: a alguien le queda una sola carta en la mano y está a punto de ganar la
-                partida. En esta ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
-                {loserElement}.
+                Momento tenso: a quien ganó la ronda le queda una sola carta. Todavía no gana la
+                partida, pero está muy cerca. En esta ronda, {winnerGesture} de {winnerElement} le
+                ganó a {loserGesture} de {loserElement} {reason}.
+            racha:
+              situation: >-
+                La misma persona ganó {streak} rondas seguidas y la otra no encuentra respuesta. En
+                esta ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
+                {loserElement} {reason}. Van {winnerCards} cartas contra {loserCards}.
+            respiro:
+              situation: >-
+                Por fin reaccionó: después de perder {streak} rondas seguidas, ganó esta. En esta
+                ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
+                {reason}. Tiene {winnerCards} cartas y su rival {loserCards}.
+            monton:
+              big: true
+              situation: >-
+                Otro golpe crítico: quien perdió ya juntó {loserCards} cartas en la mano, y gana quien se queda
+                sin cartas. En esta ronda, {winnerGesture} de {winnerElement} le ganó a
+                {loserGesture} de {loserElement} {reason}.
             empates:
-              situation: "Van {ties} empates seguidos. Nadie logra ganarle al otro."
+              situation: >-
+                Van {ties} empates seguidos. Nadie logra ganarle al otro.
+            aguante:
+              situation: >-
+                Empate justo cuando a alguien le quedaba una sola carta. Se salvó la partida y el
+                final tendrá que esperar.
+            choque:
+              situation: >-
+                Empate por choque: {gesture} de {element} contra {otherGesture} de {otherElement}.
+                Uno ganó con el gesto y el otro con el elemento, así que se anularon.
+            espejo:
+              situation: >-
+                Los dos jugaron exactamente la misma carta: {gesture} de {element}. Empate.
+            barrida:
+              big: true
+              situation: >-
+                Se acabó la partida y fue una paliza: quien ganó no perdió ni una sola ronda. En la
+                última jugada, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
+                {loserElement} {reason}.
+            epica:
+              big: true
+              situation: >-
+                Se acabó la partida con una hazaña: quien ganó llegó a ir muy atrás en cartas y le
+                dio la vuelta. En la última jugada, {winnerGesture} de {winnerElement} le ganó a
+                {loserGesture} de {loserElement} {reason}.
             final:
               big: true
               situation: >-
                 Se acabó la partida: alguien se quedó sin cartas y ganó. En la última jugada,
-                {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}.
+                {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
+                {reason}.

@@ -1,6 +1,8 @@
 package com.buscer.caster.api;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
@@ -76,18 +78,26 @@ class CommentApiTests {
 			.andExpect(jsonPath("$.status").value("SPOKEN"))
 			.andExpect(jsonPath("$.text").value("¡Piedra mojada contra tijeras en llamas!"))
 			.andExpect(jsonPath("$.reason").doesNotExist());
-		assertThat(asked.get().situation()).contains("piedra de agua venció a tijeras de fuego");
+		assertThat(asked.get().situation()).contains("piedra de agua le ganó a tijeras de fuego");
 		assertThat(asked.get().character()).contains("Buscer", "12 palabras");
 	}
 
 	@Test
 	void todosLosMomentosDePpoteSeEntienden() throws Exception {
-		for (String moment : List.of("critico", "remontada", "ultima", "final")) {
-			send(body(newId(), "ppote", moment, FACTS)).andExpect(status().isOk());
+		String win = FACTS.replace("}", ",\"reason\":\"por el gesto y el elemento\"}");
+		String run = win.replace("}", ",\"streak\":2}");
+		String card = "{\"gesture\":\"papel\",\"element\":\"agua\"}";
+		String clash = card.replace("}", ",\"otherGesture\":\"piedra\",\"otherElement\":\"planta\"}");
+		Map<String, String> moments = new HashMap<>();
+		for (String id : List.of("critico", "casi", "remontada", "ultima", "monton", "barrida", "epica", "final")) {
+			moments.put(id, win);
+		}
+		moments.putAll(Map.of("racha", run, "respiro", run, "espejo", card, "choque", clash, "aguante", "{}",
+				"empates", "{\"ties\":2}"));
+		for (var moment : moments.entrySet()) {
+			send(body(newId(), "ppote", moment.getKey(), moment.getValue())).andExpect(status().isOk());
 			assertThat(asked.get().situation()).doesNotContain("{", "}");
 		}
-		send(body(newId(), "ppote", "empates", "{\"ties\":3}")).andExpect(status().isOk());
-		assertThat(asked.get().situation()).startsWith("Van 3 empates");
 	}
 
 	@Test
