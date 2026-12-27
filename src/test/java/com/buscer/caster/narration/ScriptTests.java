@@ -7,6 +7,7 @@ import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 
 import com.buscer.caster.Profiles;
+import com.buscer.caster.project.CasterProperties.Speech;
 import com.buscer.caster.project.Outcome;
 import com.buscer.caster.project.ProjectProfile;
 import com.buscer.caster.project.ProjectProfile.Words;
@@ -17,7 +18,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class ScriptTests {
 
-	private static final Situation TIE = new Situation("juego", "empate", false, "Un juego.", "Empate.", null, Map.of(), false);
+	private static final Situation TIE = new Situation("juego", "empate", false, "Un juego.", "Empate.", null, Map.of(), false, Speech.DEFAULT);
 
 	private final ProjectProfile project = project(List.of("Con ironía.", "Con sorpresa."));
 
@@ -36,7 +37,7 @@ class ScriptTests {
 	void conTemasAVecesLeTocaUnGuinoQueCuadre() {
 		Voice cinema = new Voice(null, List.of("cine"));
 		Situation won = new Situation("juego", "gana", false, "Un juego.", "Ganó.", null,
-				Map.of("gana", "Buscer", "pierde", "la persona"), false);
+				Map.of("gana", "Buscer", "pierde", "la persona"), false, Speech.DEFAULT);
 
 		assertThat(styles(cinema)).containsOnly("Con ironía.", "Con sorpresa.", "Haz un guiño a el final abierto.");
 		assertThat(styles(cinema, won)).containsOnly("Con ironía.", "Con sorpresa.",
@@ -69,12 +70,23 @@ class ScriptTests {
 
 	@Test
 	void diceQuienLaLee() {
-		Situation solo = new Situation("juego", "final", true, "Un juego.", "Final.", Outcome.GANA, Map.of(), false);
-		Situation named = new Situation("juego", "final", true, "Un juego.", "Final.", null, Map.of(), true);
+		Situation solo = new Situation("juego", "final", true, "Un juego.", "Final.", Outcome.GANA, Map.of(), false, Speech.DEFAULT);
+		Situation named = new Situation("juego", "final", true, "Un juego.", "Final.", null, Map.of(), true, Speech.DEFAULT);
 
 		assertThat(script(this.project, TIE, "a", Voice.DEFAULT).character()).endsWith("nunca de «tú» ni «te».");
 		assertThat(script(this.project, solo, "a", Voice.DEFAULT).character()).contains("eres el rival");
 		assertThat(script(this.project, named, "a", Voice.DEFAULT).character()).endsWith("sea para esa persona.");
+	}
+
+	@Test
+	void cadaJuegoPuedeHablarASuManera() {
+		Speech speech = new Speech("Ejemplos del gato.", List.of("Con maullidos."), Map.of("cine", List.of("los créditos")),
+				"un jugador", "el otro jugador", 60);
+		Situation tie = new Situation("gato", "empate", false, "Un gato.", "Empate.", null, Map.of(), false, speech);
+
+		assertThat(styles(new Voice(null, List.of("cine")), tie)).containsOnly("Con maullidos.", "Haz un guiño a los créditos.");
+		assertThat(script(this.project, tie, "a", Voice.DEFAULT).character()).startsWith("Tono\n\nEjemplos del gato.")
+			.contains("de 5 a 10 palabras");
 	}
 
 	private List<String> styles(Voice voice) {

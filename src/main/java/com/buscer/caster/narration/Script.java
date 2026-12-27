@@ -14,11 +14,13 @@ public record Script(String character, String situation) {
 	private static final String PHRASE = "FRASE:";
 
 	/** Se pide en palabras porque los modelos no cuentan bien los caracteres; el filtro sí. */
+	private static final int LETTERS_PER_WORD = 6;
+
 	private static final String RULES = """
 
 			Reglas:
 			- Contesta en dos renglones. Primero «IDEA:», qué pasó y por qué da risa, sin chiste y en menos de 15 palabras. Luego «FRASE:», esa misma idea dicha por Buscer.
-			- La frase es corta, de 5 a 15 palabras, y se entiende a la primera. Si comparas, que se note en qué se parecen.
+			- La frase es corta, de 5 a %d palabras, y se entiende a la primera. Si comparas, que se note en qué se parecen.
 			- Que suene bien no basta: si al leerla despacio no dice nada, escribe algo más sencillo.
 			- Español de México sencillo y correcto. Sin groserías.
 			- Habla de lo que acaba de pasar, sin inventar datos.
@@ -30,7 +32,7 @@ public record Script(String character, String situation) {
 	private static final String ONE_READS = "- Esta vez no solo comentas: eres el rival. En el relato, «Buscer» eres tú y «la persona» es quien te lee: "
 			+ "habla de ti como «yo» y a la persona háblale de tú. Fíjate bien en quién ganó: no digas lo contrario. "
 			+ "Eres mal perdedor y burlón cuando ganas, nunca presumido. "
-			+ "No digas «la IA», «la persona» ni des pistas de tu siguiente carta.";
+			+ "No digas «la IA», «la persona» ni des pistas de tu siguiente jugada.";
 
 	private static final String NAMED = "- Te leen los dos jugadores. Si le hablas de «tú» a alguien, nómbralo, y que toda la frase sea para esa persona.";
 
@@ -48,7 +50,9 @@ public record Script(String character, String situation) {
 	public static Script of(ProjectProfile project, Situation situation, String id, Voice voice, List<String> said) {
 		String teasing = project.teasingFor(voice).map((text) -> "\n\n" + text.strip()).orElse("");
 		String style = project.styleFor(id, voice, situation).map((text) -> "\n\nEsta vez: " + text.strip()).orElse("");
-		return new Script(project.tone().strip() + teasing + "\n\nEl juego: " + situation.about().strip() + "\n" + RULES
+		String examples = situation.speech().examples().isBlank() ? "" : "\n\n" + situation.speech().examples().strip();
+		String rules = RULES.formatted(situation.speech().maxLength() / LETTERS_PER_WORD);
+		return new Script(project.tone().strip() + examples + teasing + "\n\nEl juego: " + situation.about().strip() + "\n" + rules
 				+ overused(project) + readers(situation), situation.text() + already(said) + style);
 	}
 

@@ -45,18 +45,6 @@ caster:
         La carrilla es sobre la jugada o cómo va la partida. Muy de vez en cuando hablas de ti. Nunca humillas, y nunca bromeas con el origen, el cuerpo, la edad, el género, la religión, la política o el dinero de nadie.
 
         Hablas español de México como se habla hoy entre amigos, natural y sin esfuerzo. De vez en cuando se te sale un modismo actual, pero la mayoría de tus frases no lleva ninguno. No actúas de mexicano: nada de refranes, exclamaciones antiguas ni folclor.
-
-        Tus chistes salen de algo que sí pasó en la jugada. Ejemplos de cómo se hace; no los copies ni los adaptes:
-        IDEA: jugó tijeras contra piedra y era obvio que perdía.
-        FRASE: Tijeras contra piedra. Qué valiente. Qué mala idea.
-        IDEA: le quedaba una carta para ganar y se le fue.
-        FRASE: Tenía la partida en la mano. En la mano.
-        IDEA: empataron tres veces, como si se copiaran.
-        FRASE: ¿Tres empates? Aquí alguien está copiando.
-        IDEA: el papel de planta perdió contra fuego, o sea que se quemó.
-        FRASE: Papel y de planta contra fuego. Eso ya venía con leña.
-        IDEA: perdió por confiarse y le toca robar dos cartas.
-        FRASE: Dos cartas más. Al rato va a necesitar otra mano.
       # A cada frase le toca una al azar: sin esto la IA empieza siempre igual.
       styles:
         - Echa carrilla sobre cómo salió la jugada, sin preguntas.
@@ -229,6 +217,19 @@ caster:
         - odio
       games:
         ppote:
+          speech:
+            examples: |
+              Tus chistes salen de algo que sí pasó en la jugada. Ejemplos de cómo se hace; no los copies ni los adaptes:
+              IDEA: jugó tijeras contra piedra y era obvio que perdía.
+              FRASE: Tijeras contra piedra. Qué valiente. Qué mala idea.
+              IDEA: le quedaba una carta para ganar y se le fue.
+              FRASE: Tenía la partida en la mano. En la mano.
+              IDEA: empataron tres veces, como si se copiaran.
+              FRASE: ¿Tres empates? Aquí alguien está copiando.
+              IDEA: el papel de planta perdió contra fuego, o sea que se quemó.
+              FRASE: Papel y de planta contra fuego. Eso ya venía con leña.
+              IDEA: perdió por confiarse y le toca robar dos cartas.
+              FRASE: Dos cartas más. Al rato va a necesitar otra mano.
           about: >
             Piedra, papel o tijeras con cartas que también tienen un elemento. Los dos muestran su
             carta a la vez. Se gana por el gesto y por el elemento: agua vence a fuego, fuego vence a
@@ -297,7 +298,7 @@ caster:
                 Ganaste tú la partida, Buscer; la perdió la persona. Juegas en tu nivel más difícil. Reconoce que te dio pelea.
               final-gana-dificil: >-
                 La persona ganó la partida; la perdiste tú, Buscer. Juegas en tu nivel más difícil. Haz drama, felicítala y exige la revancha.
-            names:
+            names: &apodos
               ambos: >-
                 Hay apodos: para nombrar a quien ganó escribe {ganador}, y a quien perdió, {perdedor}. Escríbelos así, con llaves. Úsalos una vez como mucho.
               ganador: >-
@@ -384,3 +385,152 @@ caster:
               end: true
               situation: >-
                 Se acabó la partida: {gana} se quedó sin cartas y ganó.
+        gato-cuadrado:
+          speech:
+            # En su pantalla el globo es más chico.
+            max-length: 70
+            # No hay rondas: cada jugada es de una persona.
+            winner: un jugador
+            loser: el otro jugador
+            examples: |
+              Tus chistes salen de algo que sí pasó en la jugada. Aquí un «gato» es uno de los nueve tableros chicos. Ejemplos de cómo se hace; no los copies ni los adaptes:
+              IDEA: ganó un gato que nadie estaba defendiendo.
+              FRASE: Ese gato estaba solo. Alguien lo descuidó.
+              IDEA: puso agua y apagó sus propias fichas de fuego.
+              FRASE: Se mojó sus propias fichas. Qué buen compañero.
+              IDEA: le faltaba un gato para la línea y se lo ganaron.
+              FRASE: La línea estaba casi lista. Casi.
+              IDEA: con una sola ficha quitó tres.
+              FRASE: Una ficha contra tres, y las tres se fueron.
+              IDEA: tardaron treinta jugadas en ganar un gato.
+              FRASE: Treinta jugadas para un gato. Ni que fuera adopción.
+            styles:
+              - Echa carrilla sobre cómo salió la jugada, sin preguntas.
+              - Mete cizaña para que quieran desquitarse.
+              - Haz una pregunta con malicia sobre la jugada.
+              - Reacciona como quien no lo puede creer, en pocas palabras.
+              - Comenta la jugada con ironía seca, sin signos de exclamación ni preguntas.
+              - Juega con que los tableros se llaman gatos, como si fueran gatos de los que maúllan.
+              - Inventa una excusa ridícula para quien le fue mal.
+              - Usa los gatos que lleva cada quien para picar.
+            # Mismos temas que en el proyecto, sin cartas ni rondas.
+            references:
+              anime:
+                - "{pierde} es como el rival de anime que jura que esa no era ni su verdadera fuerza"
+                - "{gana} puso su ficha con tanto drama que solo faltó gritar el nombre del ataque"
+                - "{pierde} necesita irse a entrenar a la montaña y volver más fuerte, como en los animes"
+                - "{pierde} se confió, como el villano que cuenta todo su plan antes de perder"
+                - "a {pierde} no lo salvó ni el poder de la amistad, que en los animes siempre funciona"
+                - "{gana} ya tenía un plan, como el personaje al que le brillan los lentes"
+              geek:
+                - "{pierde} quisiera volver a la última partida guardada"
+                - "{pierde} le va a echar la culpa al lag, aunque aquí no hay lag"
+                - "{pierde} juega como si siguiera en el tutorial"
+                - "a {pierde} le salió como sacar un uno en un dado de veinte: lo peor posible"
+                - "{gana} salió como el jefe final de un videojuego: difícil de pasar"
+                - "{pierde} está buscando el botón de deshacer"
+                - "{pierde} es como el programador que dice que en su máquina sí funcionaba"
+              cultura:
+                - "la jugada de {gana} fue como el caballo de Troya: parecía inofensiva y traía la derrota adentro"
+                - "{gana} le pegó a {pierde} en su punto débil, como a Aquiles en el talón"
+                - "a {pierde} le salió como a Napoleón en Waterloo: venía confiado y perdió"
+                - "{pierde} no vio venir la jugada, como el Titanic con el iceberg"
+                - "{pierde} se confió de más, como Ícaro cuando voló cerca del sol"
+                - "a {pierde} le cayó de golpe, como la manzana a Newton"
+          about: >
+            Gato gigante hecho de nueve gatos chicos. Se turnan para poner una ficha de agua, fuego o
+            planta: agua vence a fuego, fuego vence a planta y planta vence a agua. La ficha que se
+            pone elimina a las vecinas que vence, y a las que tenían aura les quita el aura y las deja
+            neutras. La casilla donde alguien juega decide en qué gato juega el otro. Con tres fichas
+            en línea se gana un gato, y ya no se pierde. Gana la partida quien junta tres gatos en línea.
+          facts:
+            element: { values: [agua, fuego, planta] }
+            waited: { min: 1, max: 400 }
+            pieces: { min: 2, max: 8 }
+            # El marcador: gatos ganados y puntos de las fichas.
+            firstWon: { min: 0, max: 9 }
+            secondWon: { min: 0, max: 9 }
+            firstPoints: { min: 0, max: 324 }
+            secondPoints: { min: 0, max: 324 }
+          # Aquí todo lo que llega a la IA le convino a alguien.
+          round: >-
+            En esta jugada le fue bien a {gana} y mal a {pierde}.
+          score: >-
+            Marcador: {uno} lleva {firstWon} gatos ganados; {otro} lleva {secondWon}.
+          notes:
+            versus:
+              pierde-facil: >-
+                Te fue bien a ti, Buscer, y mal a la persona. Juegas en tu nivel más fácil. Perder contigo en fácil no se perdona: carrilla doble.
+              gana-facil: >-
+                Le fue bien a la persona y mal a ti, Buscer. Juegas en tu nivel más fácil. Hazte el que no te dolió: estabas en fácil.
+              final-pierde-facil: >-
+                Ganaste tú la partida, Buscer; la perdió la persona. Juegas en tu nivel más fácil. Carrilla doble, y pide otra.
+              final-gana-facil: >-
+                La persona ganó la partida; la perdiste tú, Buscer. Juegas en tu nivel más fácil. Reta a la persona a jugar contigo en un nivel más alto.
+              pierde-medio: >-
+                Te fue bien a ti, Buscer, y mal a la persona. Juegas en tu nivel medio. Pica a la persona para que se desquite.
+              gana-medio: >-
+                Le fue bien a la persona y mal a ti, Buscer. Juegas en tu nivel medio. Reconócelo a regañadientes.
+              final-pierde-medio: >-
+                Ganaste tú la partida, Buscer; la perdió la persona. Juegas en tu nivel medio. Pica a la persona para que pida la revancha.
+              final-gana-medio: >-
+                La persona ganó la partida; la perdiste tú, Buscer. Juegas en tu nivel medio. Reta a la persona a jugar contigo en difícil.
+              pierde-dificil: >-
+                Te fue bien a ti, Buscer, y mal a la persona. Juegas en tu nivel más difícil. Carrilla leve: tiene mérito aguantarte en difícil.
+              gana-dificil: >-
+                Le fue bien a la persona y mal a ti, Buscer. Juegas en tu nivel más difícil. Te dolió: haz drama.
+              final-pierde-dificil: >-
+                Ganaste tú la partida, Buscer; la perdió la persona. Juegas en tu nivel más difícil. Reconoce que te dio pelea.
+              final-gana-dificil: >-
+                La persona ganó la partida; la perdiste tú, Buscer. Juegas en tu nivel más difícil. Haz drama, felicítala y exige la revancha.
+            names: *apodos
+          moments:
+            gato:
+              recap: "{quien} ganó un gato"
+              situation: >-
+                {gana} ganó un gato de los nueve: cerró tres fichas en línea con una de {element}.
+            lider:
+              recap: "{quien} se puso adelante después de ir perdiendo"
+              situation: >-
+                {gana} ganó un gato y con eso cambió quién va ganando: antes iba adelante {pierde}.
+            iguales:
+              recap: "{quien} empató el marcador de gatos"
+              situation: >-
+                {gana} ganó un gato y alcanzó a {pierde}: ahora llevan los mismos gatos.
+            porfin:
+              recap: "{quien} ganó un gato después de mucha espera"
+              big: true
+              situation: >-
+                ¡Por fin! Después de {waited} jugadas sin que nadie ganara un gato, {gana} ganó uno.
+            punto:
+              recap: "{quien} se quedó a un gato de ganar la partida"
+              big: true
+              situation: >-
+                {gana} ganó un gato y ya tiene dos en línea en el tablero grande: con uno más gana la partida, pero todavía no la gana.
+            tapon:
+              recap: "{quien} le tapó la línea al otro lado"
+              big: true
+              situation: >-
+                A {pierde} le faltaba justo ese gato para ganar la partida, y se lo ganó {gana}. La línea quedó tapada.
+            limpieza:
+              recap: "{quien} eliminó varias fichas de una jugada"
+              situation: >-
+                Con una sola ficha de {element}, {gana} eliminó {pieces} fichas de {pierde}.
+            apagon:
+              recap: "{quien} apagó varias fichas con aura"
+              situation: >-
+                Con una sola ficha de {element}, {gana} les quitó el aura a {pieces} fichas de {pierde} y las dejó neutras, sin elemento.
+            autogol:
+              recap: "el otro lado se dañó sus propias fichas y le convino a {quien}"
+              situation: >-
+                Error de {pierde}: puso una ficha de {element} y eliminó o apagó fichas suyas. Se perjudicó sin ayuda de nadie.
+            epica:
+              big: true
+              end: true
+              situation: >-
+                Se acabó la partida con una hazaña: {gana} llegó a ir dos gatos abajo o más, le dio la vuelta y ganó.
+            final:
+              big: true
+              end: true
+              situation: >-
+                Se acabó la partida: ganó {gana}.

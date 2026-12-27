@@ -34,8 +34,10 @@ public class Situations {
 	private static final String GOES_ON = "La partida todavía no termina.";
 
 	/** Quién hizo lo que se recuerda. */
-	private static final Map<String, String> WHO = Map.of("ganador", "quien ganó esta ronda", "perdedor",
-			"quien perdió esta ronda", "persona", "la persona", "rival", "Buscer");
+	private static Map<String, String> who(Game game) {
+		return Map.of("ganador", game.speech().winner(), "perdedor", game.speech().loser(), "persona", "la persona",
+				"rival", "Buscer");
+	}
 
 	private static final Pattern PLACEHOLDER = Pattern.compile("\\{(\\w+)}");
 
@@ -54,10 +56,10 @@ public class Situations {
 		String notes = checkedNotes(game, facts);
 		boolean won = wasWon(game, facts);
 		Outcome outcome = (facts.get(VERSUS) instanceof String note) ? Outcome.of(note) : null;
-		Map<String, String> sides = Sides.of(outcome, won);
+		Map<String, String> sides = Sides.of(outcome, won, game.speech());
 		return new Situation(gameId, momentId, moment.big(), game.about(),
 				story(game, moment, facts, sides) + recall(game, history) + notes, outcome, sides,
-				facts.containsKey(NAMES));
+				facts.containsKey(NAMES), game.speech());
 	}
 
 	/** Los datos que faltan por declarar en una plantilla. Los lados los pone {@link Sides}. */
@@ -108,12 +110,13 @@ public class Situations {
 			return "";
 		}
 		return history.stream()
-			.map((past) -> recap(game.moments().get(past.moment()), past.by()))
+			.map((past) -> recap(game, past))
 			.collect(Collectors.joining("; ", "\nAntes, en esta partida: ", ". Úsalo si le da más gracia a lo de ahora."));
 	}
 
-	private static String recap(Moment moment, String by) {
-		String who = (by == null) ? "alguien" : WHO.get(by);
+	private static String recap(Game game, Past past) {
+		Moment moment = game.moments().get(past.moment());
+		String who = (past.by() == null) ? "alguien" : who(game).get(past.by());
 		if (moment == null || moment.recap() == null || who == null) {
 			throw new UnknownSituationException("Recuerdo no permitido");
 		}

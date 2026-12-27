@@ -3,6 +3,8 @@ package com.buscer.caster.project;
 import java.util.Map;
 import java.util.Set;
 
+import com.buscer.caster.project.CasterProperties.Speech;
+
 /**
  * Cómo llamar a cada lado al contar la partida. Contra la IA siempre por su papel, en tercera persona:
  * «quien ganó» confundía a la IA sobre quién era quién.
@@ -19,10 +21,10 @@ final class Sides {
 	}
 
 	/** {@code uno} y {@code otro} son los del marcador: contra la IA, primero Buscer. */
-	static Map<String, String> of(Outcome outcome, boolean won) {
+	static Map<String, String> of(Outcome outcome, boolean won, Speech speech) {
 		if (outcome == null) {
-			return won ? Map.of("gana", "quien ganó la ronda", "pierde", "quien la perdió", "uno", "quien ganó la ronda",
-					"otro", "quien la perdió") : Map.of("uno", "un lado", "otro", "el otro lado");
+			return won ? Map.of("gana", speech.winner(), "pierde", speech.loser(), "uno", speech.winner(), "otro",
+					speech.loser()) : Map.of("uno", "un lado", "otro", "el otro lado");
 		}
 		return switch (outcome) {
 			case GANA -> Map.of("gana", PERSON, "pierde", RIVAL, "uno", RIVAL, "otro", PERSON);

@@ -10,6 +10,7 @@ import com.buscer.caster.Profiles;
 import com.buscer.caster.project.CasterProperties.Game;
 import com.buscer.caster.project.CasterProperties.Moment;
 import com.buscer.caster.project.CasterProperties.Project;
+import com.buscer.caster.project.CasterProperties.Speech;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
@@ -40,7 +41,7 @@ class ProjectCatalogTests {
 	@Test
 	void noArrancaSiUnMomentoUsaUnDatoSinDeclarar() {
 		Game game = new Game("Juego", Map.of(), "", "", Map.of(),
-				Map.of("m", new Moment(false, false, "Gana {quien}.", null)));
+				Map.of("m", new Moment(false, false, "Gana {quien}.", null)), Speech.DEFAULT);
 		Project project = new Project("x", 1, "Tono", List.of(), Profiles.VOICES, List.of(), List.of(), List.of(), Map.of(),
 				Map.of("juego", game));
 		assertThatIllegalStateException().isThrownBy(() -> catalog(Map.of("a", project)))

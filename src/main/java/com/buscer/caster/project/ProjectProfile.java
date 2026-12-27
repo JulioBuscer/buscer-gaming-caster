@@ -6,6 +6,7 @@ import java.util.Optional;
 
 import com.buscer.caster.project.CasterProperties.Game;
 import com.buscer.caster.project.CasterProperties.Project;
+import com.buscer.caster.project.CasterProperties.Speech;
 import com.buscer.caster.project.CasterProperties.Voices;
 
 /** Un proyecto ya identificado por su clave. No lleva la clave: así no puede acabar en un registro. */
@@ -54,17 +55,18 @@ public record ProjectProfile(String id, int dailyLimit, String tone, List<String
 	 */
 	public Optional<String> styleFor(String id, Voice voice, Situation situation) {
 		int turn = Math.floorMod(id.hashCode(), 1_000_003);
+		Speech speech = situation.speech();
 		List<String> hints = voice.references()
 			.stream()
-			.flatMap((topic) -> this.voices.references().get(topic).stream())
+			.flatMap((topic) -> speech.references().getOrDefault(topic, this.voices.references().get(topic)).stream())
 			.filter((hint) -> hint.contains(WINNER) || hint.contains(LOSER) ? situation.decided() : !situation.decided())
 			.toList();
 		if (!hints.isEmpty() && turn % HINT_EVERY == 0) {
 			String hint = hints.get(turn / HINT_EVERY % hints.size());
 			return Optional.of(this.voices.hint().replace("{tema}", withSides(hint, situation.sides())));
 		}
-		return this.styles.isEmpty() ? Optional.empty()
-				: Optional.of(this.styles.get(turn / HINT_EVERY % this.styles.size()));
+		List<String> options = speech.styles().isEmpty() ? this.styles : speech.styles();
+		return options.isEmpty() ? Optional.empty() : Optional.of(options.get(turn / HINT_EVERY % options.size()));
 	}
 
 	private static String withSides(String hint, Map<String, String> sides) {

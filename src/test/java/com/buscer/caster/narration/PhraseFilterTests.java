@@ -11,6 +11,7 @@ import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import com.buscer.caster.Profiles;
+import com.buscer.caster.project.CasterProperties.Speech;
 import com.buscer.caster.project.Outcome;
 import com.buscer.caster.project.ProjectProfile;
 import com.buscer.caster.project.ProjectProfile.Words;
@@ -78,7 +79,16 @@ class PhraseFilterTests {
 	}
 
 	private static Situation situation(Outcome outcome, boolean named) {
-		return new Situation("juego", "final", true, "Un juego.", "Final.", outcome, Map.of(), named);
+		return new Situation("juego", "final", true, "Un juego.", "Final.", outcome, Map.of(), named, Speech.DEFAULT);
+	}
+
+	@Test
+	void respetaElGloboDeCadaJuego() {
+		Speech small = new Speech("", List.of(), Map.of(), "uno", "otro", 20);
+		Situation situation = new Situation("gato", "gato", false, "Un gato.", "Gato.", null, Map.of(), false, small);
+
+		assertThat(this.filter.clean("Ese gato ya se fue.", PROJECT, situation, List.of())).isPresent();
+		assertThat(this.filter.clean("Ese gato ya se fue lejos.", PROJECT, situation, List.of())).isEmpty();
 	}
 
 	@Test

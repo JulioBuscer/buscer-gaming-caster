@@ -68,11 +68,15 @@ public class PhraseFilter {
 			banned.addAll(words.direct());
 		}
 		if (!named) {
-			return clean(raw, banned);
+			return fitting(clean(raw, banned), situation);
 		}
 		// Se revisa con un apodo cualquiera, y se entrega con sus huecos.
-		return clean(NAME.matcher(raw).replaceAll("Alex"), banned)
+		return fitting(clean(NAME.matcher(raw).replaceAll("Alex"), banned), situation)
 			.map((plain) -> AROUND_QUOTES.matcher(raw.strip()).replaceAll("").strip());
+	}
+
+	private static Optional<String> fitting(Optional<String> phrase, Situation situation) {
+		return phrase.filter((text) -> text.length() <= situation.speech().maxLength());
 	}
 
 	Optional<String> clean(String raw, List<String> bannedWords) {

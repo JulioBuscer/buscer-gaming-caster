@@ -57,11 +57,31 @@ public record CasterProperties(@NotNull Duration deadline, @Positive int maxConc
 	 * @param round lo que se cuenta de una ronda ganada, con {@code {gana}} y {@code {pierde}}
 	 * @param score el marcador, con {@code {uno}} y {@code {otro}}; sale si llegan todos sus datos
 	 * @param notes datos opcionales: si llega uno, su texto se suma a lo que pasó
+	 * @param speech cómo se habla de este juego
 	 */
 	public record Game(@NotBlank String about, @DefaultValue Map<String, Fact> facts,
 			@DefaultValue("") String round, @DefaultValue("") String score,
 			@DefaultValue Map<String, Map<String, String>> notes,
-			@NotEmpty Map<String, @Valid Moment> moments) {
+			@NotEmpty Map<String, @Valid Moment> moments, @DefaultValue @Valid Speech speech) {
+	}
+
+	/**
+	 * Lo que cambia de un juego a otro al hablar. Lo que no se ponga sale del proyecto.
+	 *
+	 * @param examples chistes de muestra con sus propias jugadas; van junto al tono
+	 * @param styles maneras de decirlo, en lugar de las del proyecto
+	 * @param references guiños por tema, en lugar de los del proyecto
+	 * @param winner cómo llamar a quien le fue bien cuando juegan dos personas
+	 * @param loser y a quien le fue mal
+	 * @param maxLength letras que caben en el globo
+	 */
+	public record Speech(@DefaultValue("") String examples, @DefaultValue List<String> styles,
+			@DefaultValue Map<String, List<String>> references,
+			@DefaultValue("quien ganó la ronda") String winner, @DefaultValue("quien la perdió") String loser,
+			@DefaultValue("90") @Positive int maxLength) {
+
+		public static final Speech DEFAULT = new Speech("", List.of(), Map.of(), "quien ganó la ronda",
+				"quien la perdió", 90);
 	}
 
 	/** Un dato permitido: uno de {@code values} o un número entre {@code min} y {@code max}. */

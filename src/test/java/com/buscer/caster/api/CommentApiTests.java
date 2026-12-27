@@ -33,7 +33,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** El servicio completo con la configuración real de PPoTE y un narrador falso. */
+/** El servicio completo con la configuración real de los juegos y un narrador falso. */
 @SpringBootTest(properties = "CASTER_KEY_BUSCER_GAMING=clave-de-prueba")
 @AutoConfigureMockMvc
 class CommentApiTests {
@@ -101,6 +101,32 @@ class CommentApiTests {
 			send(body(newId(), "ppote", moment.getKey(), moment.getValue())).andExpect(status().isOk());
 			assertThat(asked.get().situation()).doesNotContain("{", "}");
 		}
+	}
+
+	@Test
+	void todosLosMomentosDelGatoSeEntiendenConDosPersonasYContraBuscer() throws Exception {
+		String score = "\"firstWon\":2,\"secondWon\":1,\"firstPoints\":40,\"secondPoints\":31";
+		String move = "{\"element\":\"agua\"," + score + "}";
+		Map<String, String> moments = new HashMap<>();
+		for (String id : List.of("gato", "lider", "iguales", "punto", "tapon", "autogol")) {
+			moments.put(id, move);
+		}
+		moments.put("porfin", move.replace("}", ",\"waited\":40}"));
+		moments.put("limpieza", move.replace("}", ",\"pieces\":2}"));
+		moments.put("apagon", move.replace("}", ",\"pieces\":3}"));
+		moments.put("epica", "{" + score + "}");
+		moments.put("final", "{" + score + "}");
+		for (var moment : moments.entrySet()) {
+			String prefix = List.of("epica", "final").contains(moment.getKey()) ? "final-" : "";
+			for (String level : List.of("facil", "medio", "dificil")) {
+				String versus = moment.getValue().replace("}", ",\"versus\":\"" + prefix + "gana-" + level + "\"}");
+				send(body(newId(), "gato-cuadrado", moment.getKey(), versus)).andExpect(status().isOk());
+				assertThat(asked.get().situation()).contains("la persona", "Buscer lleva 2 gatos").doesNotContain("{", "}", "ronda");
+			}
+			send(body(newId(), "gato-cuadrado", moment.getKey(), moment.getValue())).andExpect(status().isOk());
+			assertThat(asked.get().situation()).contains("un jugador lleva 2 gatos").doesNotContain("{", "}", "ronda");
+		}
+		assertThat(asked.get().character()).contains("de 5 a 11 palabras", "nueve gatos chicos").doesNotContain("carta");
 	}
 
 	@Test
