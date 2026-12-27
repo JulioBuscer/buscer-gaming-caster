@@ -1,12 +1,14 @@
 package com.buscer.caster.project;
 
 import java.time.Duration;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import com.buscer.caster.Profiles;
@@ -23,16 +25,32 @@ class SituationsTests {
 
 	@Test
 	void poneLosDatosEnLaFrase() {
-		Situation situation = new Situations().describe(this.project, "juego", "grande", Map.of("card", "fuego", "cards", 0));
+		Situation situation = new Situations().describe(this.project, "juego", "grande", Map.of("card", "fuego", "cards", 0),
+				List.of());
 		assertThat(situation.text()).isEqualTo("Gana fuego con 0 cartas.");
 		assertThat(situation.big()).isTrue();
+	}
+
+	@Test
+	void recuerdaLoQueYaPaso() {
+		Situation situation = new Situations().describe(this.project, "juego", "chico", Map.of(),
+				List.of(new Past("grande", "rival"), new Past("grande", null)));
+		assertThat(situation.text())
+			.startsWith("Empate. Antes, en esta partida: Buscer (tú) hizo algo grande; alguien hizo algo grande.");
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "otro, rival", "chico, rival", "grande, Beto" })
+	void noRecuerdaLoQueNoEstaEnElPerfil(String moment, String by) {
+		assertThatExceptionOfType(UnknownSituationException.class).isThrownBy(() -> new Situations()
+			.describe(this.project, "juego", "chico", Map.of(), List.of(new Past(moment, by))));
 	}
 
 	@ParameterizedTest
 	@MethodSource
 	void rechazaLoQueNoEstaEnElPerfil(String game, String moment, Map<String, Object> facts) {
 		assertThatExceptionOfType(UnknownSituationException.class)
-			.isThrownBy(() -> new Situations().describe(this.project, game, moment, facts));
+			.isThrownBy(() -> new Situations().describe(this.project, game, moment, facts, List.of()));
 	}
 
 	static Stream<Arguments> rechazaLoQueNoEstaEnElPerfil() {

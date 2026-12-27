@@ -23,7 +23,8 @@ class CommentController {
 	@PostMapping("/v1/comments")
 	Comment comment(@RequestAttribute(ProjectKeyInterceptor.PROJECT) ProjectProfile project,
 			@Valid @RequestBody CommentRequest request) {
-		return this.commentator.comment(project, request.id(), request.game(), request.moment(), request.facts());
+		return this.commentator.comment(project, request.id(), request.game(), request.moment(), request.facts(),
+				request.history());
 	}
 
 }

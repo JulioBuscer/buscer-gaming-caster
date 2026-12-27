@@ -133,25 +133,38 @@ caster:
             rounds: { min: 1, max: 99 }
           # Opcionales. Los apodos nunca llegan aquí: el juego llena los huecos.
           notes:
+            # Contra la IA el rival es el propio Buscer.
             versus:
               pierde-facil: >-
-                La IA, en su nivel más fácil, le acaba de ganar a la persona que te lee. Perder con la fácil no se perdona: échale carrilla doble por haber perdido.
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más fácil. Ganaste tú esta ronda y perdió la persona. Perder contigo en fácil no se perdona: échale carrilla doble.
               empata-facil: >-
-                Es una persona contra la IA en su nivel más fácil, y ni así pudo ganarle. Échale carrilla.
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más fácil. Empataron, y ni así te pudo ganar. Échale carrilla.
               gana-facil: >-
-                La persona que te lee le acaba de ganar a la IA en su nivel más fácil. Que no presuma tanto: rétala a subir de nivel.
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más fácil. Perdiste tú esta ronda y ganó la persona. Hazte el que no te dolió: estabas en fácil.
               pierde-medio: >-
-                La IA, en su nivel medio, le acaba de ganar a la persona que te lee. Pícala para que se desquite.
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel medio. Ganaste tú esta ronda y perdió la persona. Pícala para que se desquite.
               empata-medio: >-
-                Es una persona contra la IA en nivel medio. Pícala para que se decida.
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel medio. Empataron. Pícala para que se decida.
               gana-medio: >-
-                La persona que te lee le acaba de ganar a la IA en su nivel medio. Reconócelo y rétala al nivel difícil.
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel medio. Perdiste tú esta ronda y ganó la persona. Reconócelo a regañadientes.
               pierde-dificil: >-
-                La IA, en su nivel más difícil, le acaba de ganar a la persona que te lee. Carrilla leve: reconoce que se atrevió.
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más difícil. Ganaste tú esta ronda y perdió la persona. Carrilla leve: tiene mérito aguantarte en difícil.
               empata-dificil: >-
-                Es una persona contra la IA en su nivel más difícil, y le está aguantando. Reconócelo.
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más difícil. Empataron: te está aguantando. Reconócelo con recelo.
               gana-dificil: >-
-                La persona que te lee le acaba de ganar a la IA en su nivel más difícil. Celébralo y échale la carrilla a la IA.
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más difícil. Perdiste tú esta ronda y ganó la persona. Te dolió de verdad: haz drama.
+              final-pierde-facil: >-
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más fácil. Ganaste tú la partida y la perdió la persona. Perder contigo en fácil no se perdona: échale carrilla doble y pide otra.
+              final-gana-facil: >-
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más fácil. Perdiste tú la partida y la ganó la persona. Rétala a jugar contigo en un nivel más alto.
+              final-pierde-medio: >-
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel medio. Ganaste tú la partida y la perdió la persona. Pícala para que pida la revancha.
+              final-gana-medio: >-
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel medio. Perdiste tú la partida y la ganó la persona. Rétala a jugar contigo en difícil.
+              final-pierde-dificil: >-
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más difícil. Ganaste tú la partida y la perdió la persona. Reconoce que te dio pelea.
+              final-gana-dificil: >-
+                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más difícil. Perdiste tú la partida y la ganó la persona. Haz drama, felicítala y exige la revancha.
             names:
               ambos: >-
                 Hay apodos: para nombrar a quien ganó escribe {ganador}, y a quien perdió, {perdedor}. Escríbelos así, con llaves. Úsalos una vez como mucho.
@@ -161,70 +174,84 @@ caster:
                 Hay apodo para quien perdió: para nombrarlo escribe {perdedor}, así, con llaves. Úsalo una vez como mucho.
           moments:
             critico:
+              recap: "{quien} dio un golpe crítico"
               big: true
               situation: >-
                 Golpe crítico: {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
                 {loserElement} con el gesto y también con el elemento. Quien perdió roba 2 cartas.
             casi:
+              recap: "{quien} le quitó al otro lado la victoria cuando le quedaba una carta"
               big: true
               situation: >-
                 ¡Se le escapó! Alguien tenía una sola carta y estaba a nada de ganar la partida,
                 pero perdió la ronda: {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
                 {loserElement} {reason}. La partida sigue.
             remontada:
+              recap: "{quien} se puso adelante después de ir perdiendo"
               situation: >-
                 Remontada: quien iba atrás ahora va adelante, con {winnerCards} cartas contra
                 {loserCards}. En esta ronda, {winnerGesture} de {winnerElement} le ganó a
                 {loserGesture} de {loserElement} {reason}.
             ultima:
+              recap: "{quien} se quedó con una sola carta"
               situation: >-
                 Momento tenso: a quien ganó la ronda le queda una sola carta. Todavía no gana la
                 partida, pero está muy cerca. En esta ronda, {winnerGesture} de {winnerElement} le
                 ganó a {loserGesture} de {loserElement} {reason}.
             racha:
+              recap: "{quien} llevaba varias victorias seguidas"
               situation: >-
                 La misma persona ganó {streak} rondas seguidas y la otra no encuentra respuesta. En
                 esta ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
                 {loserElement} {reason}. Van {winnerCards} cartas contra {loserCards}.
             primera:
+              recap: "{quien} ganó su primera ronda después de mucho intentarlo"
               big: true
               situation: >-
                 ¡Por fin! En {rounds} rondas, quien ganó esta solo había perdido o empatado: es su
                 primera victoria. En esta ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
                 {reason}.
             desempate:
+              recap: "{quien} rompió una serie de empates"
               situation: >-
                 Se rompió el empate: después de {ties} empates seguidos, por fin alguien ganó. En esta
                 ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
                 {reason}.
             ayuno:
+              recap: "{quien} iba ganando todas las rondas"
               situation: >-
                 Van {rounds} rondas y quien perdió esta todavía no gana ni una. En esta ronda,
                 {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
                 {reason}.
             respiro:
+              recap: "{quien} cortó una mala racha"
               situation: >-
                 Por fin reaccionó: después de perder {streak} rondas seguidas, ganó esta. En esta
                 ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
                 {reason}. Tiene {winnerCards} cartas y su rival {loserCards}.
             monton:
+              recap: "{quien} llenó de cartas la mano del otro lado"
               big: true
               situation: >-
                 Otro golpe crítico: quien perdió ya juntó {loserCards} cartas en la mano, y gana quien se queda
                 sin cartas. En esta ronda, {winnerGesture} de {winnerElement} le ganó a
                 {loserGesture} de {loserElement} {reason}.
             empates:
+              recap: "hubo varios empates seguidos"
               situation: >-
                 Van {ties} empates seguidos. Nadie logra ganarle al otro.
             aguante:
+              recap: "hubo un empate cuando todo estaba por acabarse"
               situation: >-
                 Empate justo cuando a alguien le quedaba una sola carta. Se salvó la partida y el
                 final tendrá que esperar.
             choque:
+              recap: "hubo un empate por choque"
               situation: >-
                 Empate por choque: {gesture} de {element} contra {otherGesture} de {otherElement}.
                 Uno ganó con el gesto y el otro con el elemento, así que se anularon.
             espejo:
+              recap: "los dos sacaron la misma carta"
               situation: >-
                 Los dos jugaron exactamente la misma carta: {gesture} de {element}. Empate.
             barrida:

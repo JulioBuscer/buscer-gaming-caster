@@ -1,5 +1,6 @@
 package com.buscer.caster.comment;
 
+import java.util.List;
 import java.util.Map;
 
 import org.slf4j.Logger;
@@ -12,6 +13,7 @@ import com.buscer.caster.narration.NarrationFailedException;
 import com.buscer.caster.narration.NarratorGuard;
 import com.buscer.caster.narration.PhraseFilter;
 import com.buscer.caster.narration.Script;
+import com.buscer.caster.project.Past;
 import com.buscer.caster.project.ProjectProfile;
 import com.buscer.caster.project.Situation;
 import com.buscer.caster.project.Situations;
@@ -42,8 +44,9 @@ public class Commentator {
 	}
 
 	/** @param id identifica la jugada: repetirlo devuelve la misma respuesta sin gastar cuota */
-	public Comment comment(ProjectProfile project, String id, String game, String moment, Map<String, Object> facts) {
-		Situation situation = this.situations.describe(project, game, moment, facts);
+	public Comment comment(ProjectProfile project, String id, String game, String moment, Map<String, Object> facts,
+			List<Past> history) {
+		Situation situation = this.situations.describe(project, game, moment, facts, history);
 		return this.recent.once(project.id() + "/" + id, () -> {
 			long start = System.nanoTime();
 			Comment comment = narrate(project, situation, id);

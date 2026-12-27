@@ -69,8 +69,9 @@ public record CasterProperties(@NotNull Duration deadline, @Positive int maxConc
 	/**
 	 * @param big los momentos grandes conservan cuota cuando el día se está acabando
 	 * @param situation lo que pasó, con los datos entre llaves
+	 * @param recap cómo recordarlo más tarde, con {@code {quien}} para quien lo hizo; sin él no se recuerda
 	 */
-	public record Moment(@DefaultValue("false") boolean big, @NotBlank String situation) {
+	public record Moment(@DefaultValue("false") boolean big, @NotBlank String situation, String recap) {
 	}
 
 }

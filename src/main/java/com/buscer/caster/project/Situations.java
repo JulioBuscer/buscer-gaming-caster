@@ -1,5 +1,6 @@
 package com.buscer.caster.project;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.MatchResult;
@@ -26,9 +27,14 @@ public class Situations {
 	/** Nota que permite usar apodos. */
 	static final String NAMES = "names";
 
+	/** Quién hizo lo que se recuerda. */
+	private static final Map<String, String> WHO = Map.of("ganador", "quien ganó esta ronda", "perdedor",
+			"quien perdió esta ronda", "persona", "la persona que te lee", "rival", "Buscer (tú)");
+
 	private static final Pattern PLACEHOLDER = Pattern.compile("\\{(\\w+)}");
 
-	public Situation describe(ProjectProfile project, String gameId, String momentId, Map<String, Object> facts) {
+	public Situation describe(ProjectProfile project, String gameId, String momentId, Map<String, Object> facts,
+			List<Past> history) {
 		Game game = project.games().get(gameId);
 		if (game == null) {
 			throw new UnknownSituationException("Juego desconocido");
@@ -46,12 +52,29 @@ public class Situations {
 				requireAllowed(game.facts().get(name), value);
 			}
 		});
-		return new Situation(gameId, momentId, moment.big(), game.about(), fill(moment.situation(), facts) + notes,
+		return new Situation(gameId, momentId, moment.big(), game.about(), fill(moment.situation(), facts) + notes + recall(game, history),
 				facts.containsKey(VERSUS), facts.containsKey(NAMES));
 	}
 
 	static Set<String> factsIn(String situation) {
 		return PLACEHOLDER.matcher(situation).results().map((match) -> match.group(1)).collect(Collectors.toSet());
+	}
+
+	private static String recall(Game game, List<Past> history) {
+		if (history.isEmpty()) {
+			return "";
+		}
+		return history.stream()
+			.map((past) -> recap(game.moments().get(past.moment()), past.by()))
+			.collect(Collectors.joining("; ", " Antes, en esta partida: ", ". Menciónalo solo si le da más gracia a lo de ahora."));
+	}
+
+	private static String recap(Moment moment, String by) {
+		String who = (by == null) ? "alguien" : WHO.get(by);
+		if (moment == null || moment.recap() == null || who == null) {
+			throw new UnknownSituationException("Recuerdo no permitido");
+		}
+		return moment.recap().strip().replace("{quien}", who);
 	}
 
 	private static String noteFor(Map<String, String> note, Object value) {

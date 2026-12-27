@@ -34,7 +34,7 @@ class ScriptTests {
 		Situation named = new Situation("juego", "final", true, "Un juego.", "Final.", false, true);
 
 		assertThat(Script.of(project(List.of()), TIE, "a").character()).endsWith("nunca de «tú» ni «te».");
-		assertThat(Script.of(project(List.of()), solo, "a").character()).endsWith("háblale de tú.");
+		assertThat(Script.of(project(List.of()), solo, "a").character()).contains("eres su rival");
 		assertThat(Script.of(project(List.of()), named, "a").character()).endsWith("sea para esa persona.");
 	}
 
