@@ -10,6 +10,11 @@ spring:
         model: ${CASTER_MODEL}
         max-tokens: 80
         temperature: 0.7
+        # Algunos modelos, como Gemma 4, razonan antes de contestar y no llegan a tiempo.
+        # Los corchetes conservan el guion bajo de cada nombre.
+        extra-body:
+          '[chat_template_kwargs]':
+            '[enable_thinking]': false
         # Un reintento gastaría cuota y llegaría tarde.
         max-retries: 0
         timeout: 2500ms
