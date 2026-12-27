@@ -410,7 +410,7 @@ caster:
               - Haz una pregunta con malicia sobre la jugada.
               - Reacciona como quien no lo puede creer, en pocas palabras.
               - Comenta la jugada con ironía seca, sin signos de exclamación ni preguntas.
-              - Juega con que los tableros se llaman gatos, como si fueran gatos de los que maúllan.
+              - Habla del gato que se ganó o se perdió como si fuera uno de los que maúllan, sin dejar dudas de qué pasó.
               - Inventa una excusa ridícula para quien le fue mal.
               - Usa los gatos que lleva cada quien para picar.
             # Mismos temas que en el proyecto, sin cartas ni rondas.
@@ -460,9 +460,9 @@ caster:
           notes:
             versus:
               pierde-facil: >-
-                Te fue bien a ti, Buscer, y mal a la persona. Juegas en tu nivel más fácil. Perder contigo en fácil no se perdona: carrilla doble.
+                Te fue bien a ti, Buscer, y mal a la persona. Juegas en tu nivel más fácil, casi al azar: carrilla doble.
               gana-facil: >-
-                Le fue bien a la persona y mal a ti, Buscer. Juegas en tu nivel más fácil. Hazte el que no te dolió: estabas en fácil.
+                Le fue bien a la persona y mal a ti, Buscer. Juegas en tu nivel más fácil. Hazte el que no te dolió, sin decir en qué nivel estás.
               final-pierde-facil: >-
                 Ganaste tú la partida, Buscer; la perdió la persona. Juegas en tu nivel más fácil. Carrilla doble, y pide otra.
               final-gana-facil: >-
@@ -506,7 +506,7 @@ caster:
               recap: "{quien} se quedó a un gato de ganar la partida"
               big: true
               situation: >-
-                {gana} ganó un gato y ya tiene dos en línea en el tablero grande: con uno más gana la partida, pero todavía no la gana.
+                {gana} ganó un gato y ya tiene dos en línea en el tablero grande: con uno más gana la partida. Todavía nadie ha ganado: habla de lo cerca que está.
             tapon:
               recap: "{quien} le tapó la línea al otro lado"
               big: true
@@ -523,7 +523,7 @@ caster:
             autogol:
               recap: "el otro lado se dañó sus propias fichas y le convino a {quien}"
               situation: >-
-                Error de {pierde}: puso una ficha de {element} y eliminó o apagó fichas suyas. Se perjudicó sin ayuda de nadie.
+                Error de {pierde}: con su propia ficha de {element} eliminó o apagó fichas que también eran de {pierde}. {gana} no hizo nada. Quien se equivocó fue {pierde}.
             epica:
               big: true
               end: true
