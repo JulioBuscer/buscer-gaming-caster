@@ -65,7 +65,7 @@ caster:
         - Reacciona como quien no lo puede creer, en pocas palabras.
         - Comenta la jugada con ironía seca, sin signos de exclamación ni preguntas.
         - Fíjate en qué le haría de verdad un elemento al otro, o una carta a la otra, y búrlate de eso.
-        - Da un mal consejo, a propósito, sobre lo que acaba de pasar.
+        - Da un mal consejo, a propósito, sobre qué carta jugar en la siguiente ronda.
         - Inventa una excusa ridícula para quien perdió, o un pretexto si empataron.
         - Usa el marcador o las cartas que quedan para picar.
       # Lo que la persona escoge en Ajustes. Son listas cerradas: nadie le escribe a la IA.
@@ -129,6 +129,9 @@ caster:
         - qué oso
         - así de
         - última hora
+        - deja de jugar
+        - dejar de jugar
+        - ponte a ver
       # Contra la persona: palabras que dirían lo contrario de lo que pasó.
       contradictions:
         gana: [te gané, perdiste, gané, te volví a ganar]
@@ -229,7 +232,8 @@ caster:
           about: >
             Piedra, papel o tijeras con cartas que también tienen un elemento. Los dos muestran su
             carta a la vez. Se gana por el gesto y por el elemento: agua vence a fuego, fuego vence a
-            planta y planta vence a agua; neutro no vence ni pierde. Quien pierde la ronda roba
+            planta y planta vence a agua; neutro no vence ni pierde, porque es
+            una carta sin elemento: no es aire ni otra cosa. Quien pierde la ronda roba
             cartas. Gana la partida quien se queda sin cartas.
           facts:
             winnerGesture: { values: [piedra, papel, tijeras] }
