@@ -20,7 +20,7 @@ public record Script(String character, String situation) {
 
 	private static final String ONE_READS = "- Te lee una sola persona, la que juega contra la IA: háblale de tú.";
 
-	private static final String NAMED = "- Te leen los dos jugadores. Solo háblale de «tú» a alguien si lo nombras.";
+	private static final String NAMED = "- Te leen los dos jugadores. Si le hablas de «tú» a alguien, nómbralo, y que toda la frase sea para esa persona.";
 
 	public static Script of(ProjectProfile project, Situation situation, String id) {
 		String style = project.styleFor(id).map((text) -> "\n\nEsta vez: " + text).orElse("");

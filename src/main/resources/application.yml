@@ -135,23 +135,23 @@ caster:
           notes:
             versus:
               pierde-facil: >-
-                Quien perdió es la persona, contra la IA en su nivel más fácil. Eso no se perdona: échale carrilla doble.
+                La IA, en su nivel más fácil, le acaba de ganar a la persona que te lee. Perder con la fácil no se perdona: échale carrilla doble por haber perdido.
               empata-facil: >-
                 Es una persona contra la IA en su nivel más fácil, y ni así pudo ganarle. Échale carrilla.
               gana-facil: >-
-                Quien ganó es la persona, contra la IA en su nivel más fácil. Que no presuma tanto: rétala a subir de nivel.
+                La persona que te lee le acaba de ganar a la IA en su nivel más fácil. Que no presuma tanto: rétala a subir de nivel.
               pierde-medio: >-
-                Quien perdió es la persona, contra la IA en nivel medio. Pícala para que se desquite.
+                La IA, en su nivel medio, le acaba de ganar a la persona que te lee. Pícala para que se desquite.
               empata-medio: >-
                 Es una persona contra la IA en nivel medio. Pícala para que se decida.
               gana-medio: >-
-                Quien ganó es la persona, contra la IA en nivel medio. Reconócelo y rétala al nivel difícil.
+                La persona que te lee le acaba de ganar a la IA en su nivel medio. Reconócelo y rétala al nivel difícil.
               pierde-dificil: >-
-                Quien perdió es la persona, contra la IA en su nivel más difícil. Carrilla leve: reconoce que se atrevió.
+                La IA, en su nivel más difícil, le acaba de ganar a la persona que te lee. Carrilla leve: reconoce que se atrevió.
               empata-dificil: >-
                 Es una persona contra la IA en su nivel más difícil, y le está aguantando. Reconócelo.
               gana-dificil: >-
-                Quien ganó es la persona, contra la IA en su nivel más difícil. Celébralo y échale la carrilla a la IA.
+                La persona que te lee le acaba de ganar a la IA en su nivel más difícil. Celébralo y échale la carrilla a la IA.
             names:
               ambos: >-
                 Hay apodos: para nombrar a quien ganó escribe {ganador}, y a quien perdió, {perdedor}. Escríbelos así, con llaves. Úsalos una vez como mucho.

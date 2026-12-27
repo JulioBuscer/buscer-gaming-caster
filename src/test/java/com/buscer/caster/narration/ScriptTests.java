@@ -35,7 +35,7 @@ class ScriptTests {
 
 		assertThat(Script.of(project(List.of()), TIE, "a").character()).endsWith("nunca de «tú» ni «te».");
 		assertThat(Script.of(project(List.of()), solo, "a").character()).endsWith("háblale de tú.");
-		assertThat(Script.of(project(List.of()), named, "a").character()).endsWith("si lo nombras.");
+		assertThat(Script.of(project(List.of()), named, "a").character()).endsWith("sea para esa persona.");
 	}
 
 	private static ProjectProfile project(List<String> styles) {
