@@ -36,7 +36,7 @@ class SituationsTests {
 		Situation situation = new Situations().describe(this.project, "juego", "chico", Map.of(),
 				List.of(new Past("grande", "rival"), new Past("grande", null)));
 		assertThat(situation.text())
-			.startsWith("Empate. Antes, en esta partida: Buscer (tú) hizo algo grande; alguien hizo algo grande.");
+			.startsWith("Empate.\nLa partida todavía no termina.\nAntes, en esta partida: Buscer hizo algo grande; alguien hizo algo grande.");
 	}
 
 	@ParameterizedTest

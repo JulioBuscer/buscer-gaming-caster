@@ -6,10 +6,13 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.springframework.stereotype.Component;
 
 import com.buscer.caster.project.ProjectProfile;
+import com.buscer.caster.project.ProjectProfile.Words;
 import com.buscer.caster.project.Situation;
 
 /** Última revisión antes de que alguien lea la frase. Ante la duda, no pasa. */
@@ -33,17 +36,35 @@ public class PhraseFilter {
 	private static final Pattern ACCENTS = Pattern.compile("\\p{M}+");
 
 	/** Los huecos donde el juego pondrá un apodo. */
-	private static final Pattern NAME = Pattern.compile("\\{(ganador|perdedor)}");
+	private static final Pattern NAME = Pattern.compile("\\{(ganador|perdedor|persona|uno|otro)}");
+
+	/** Palabras del principio que delatan una frase repetida. */
+	private static final int OPENING = 2;
 
 	/**
 	 * Hablarle a una persona solo se vale si es la única que lee o si la frase la nombra. Los huecos
-	 * solo pasan si el juego avisó que tiene apodos; si no, las llaves la descartan.
+	 * solo pasan si el juego avisó que tiene apodos; si no, las llaves la descartan. Tampoco pasa si
+	 * empieza como otra de esta partida o si dice que ganó quien perdió.
 	 */
-	public Optional<String> clean(String raw, ProjectProfile project, Situation situation) {
+	public Optional<String> clean(String raw, ProjectProfile project, Situation situation, List<String> said) {
+		return clean(raw, project, situation)
+			.filter((phrase) -> said.stream().noneMatch((before) -> opening(before).equals(opening(phrase))));
+	}
+
+	private static String opening(String phrase) {
+		return Stream.of(asWords(phrase).strip().split(" ")).limit(OPENING).collect(Collectors.joining(" "));
+	}
+
+	private Optional<String> clean(String raw, ProjectProfile project, Situation situation) {
 		boolean named = situation.named() && raw != null && NAME.matcher(raw).find();
-		List<String> banned = new ArrayList<>(project.bannedWords());
-		if (!situation.solo() && !named) {
-			banned.addAll(project.directWords());
+		Words words = project.words();
+		List<String> banned = new ArrayList<>(words.banned());
+		banned.addAll(words.overused());
+		if (situation.solo()) {
+			banned.addAll(words.contradictions().getOrDefault(situation.outcome().key(), List.of()));
+		}
+		else if (!named) {
+			banned.addAll(words.direct());
 		}
 		if (!named) {
 			return clean(raw, banned);

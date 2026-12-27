@@ -1,7 +1,7 @@
 package com.buscer.caster.comment;
 
 import java.util.List;
-import java.util.Map;
+import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,7 +13,6 @@ import com.buscer.caster.narration.NarrationFailedException;
 import com.buscer.caster.narration.NarratorGuard;
 import com.buscer.caster.narration.PhraseFilter;
 import com.buscer.caster.narration.Script;
-import com.buscer.caster.project.Past;
 import com.buscer.caster.project.ProjectProfile;
 import com.buscer.caster.project.Situation;
 import com.buscer.caster.project.Situations;
@@ -28,44 +27,49 @@ public class Commentator {
 
 	private final RecentComments recent;
 
+	private final SaidPhrases said;
+
 	private final DailyBudget budget;
 
 	private final NarratorGuard narrator;
 
 	private final PhraseFilter filter;
 
-	Commentator(Situations situations, RecentComments recent, DailyBudget budget, NarratorGuard narrator,
-			PhraseFilter filter) {
+	Commentator(Situations situations, RecentComments recent, SaidPhrases said, DailyBudget budget,
+			NarratorGuard narrator, PhraseFilter filter) {
 		this.situations = situations;
 		this.recent = recent;
+		this.said = said;
 		this.budget = budget;
 		this.narrator = narrator;
 		this.filter = filter;
 	}
 
-	/** @param id identifica la jugada: repetirlo devuelve la misma respuesta sin gastar cuota */
-	public Comment comment(ProjectProfile project, String id, String game, String moment, Map<String, Object> facts,
-			List<Past> history) {
-		Situation situation = this.situations.describe(project, game, moment, facts, history);
-		return this.recent.once(project.id() + "/" + id, () -> {
+	public Comment comment(ProjectProfile project, Play play) {
+		project.requireKnown(play.voice());
+		Situation situation = this.situations.describe(project, play.game(), play.moment(), play.facts(),
+				play.history());
+		return this.recent.once(project.id() + "/" + play.id(), () -> {
 			long start = System.nanoTime();
-			Comment comment = narrate(project, situation, id);
-			log.info("{}/{}/{}: {} en {} ms", project.id(), game, moment,
+			Comment comment = narrate(project, situation, play);
+			log.info("{}/{}/{}: {} en {} ms", project.id(), play.game(), play.moment(),
 					comment.reason() == null ? comment.status() : comment.reason(),
 					(System.nanoTime() - start) / 1_000_000);
 			return comment;
 		});
 	}
 
-	private Comment narrate(ProjectProfile project, Situation situation, String id) {
+	private Comment narrate(ProjectProfile project, Situation situation, Play play) {
 		if (!this.budget.take(project.id(), project.dailyLimit(), situation.big())) {
 			return Comment.silent(Reason.QUOTA);
 		}
 		try {
-			String raw = this.narrator.narrate(Script.of(project, situation, id));
-			return this.filter.clean(raw, project, situation)
-				.map(Comment::spoken)
-				.orElseGet(() -> Comment.silent(Reason.FILTERED));
+			String match = (play.match() == null) ? null : project.id() + "/" + play.match();
+			List<String> before = this.said.in(match);
+			String raw = this.narrator.narrate(Script.of(project, situation, play.id(), play.voice(), before));
+			Optional<String> phrase = this.filter.clean(raw, project, situation, before);
+			phrase.ifPresent((text) -> this.said.add(match, text));
+			return phrase.map(Comment::spoken).orElseGet(() -> Comment.silent(Reason.FILTERED));
 		}
 		catch (NarrationFailedException ex) {
 			if (!ex.reason().called()) {

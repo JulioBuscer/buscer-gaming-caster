@@ -2,7 +2,7 @@
 
 Comentarista con IA para videojuegos. Un juego le cuenta qué acaba de pasar («piedra de agua venció a tijeras de fuego, golpe crítico») y el servicio responde una frase corta de narrador. Si la IA tarda, falla o se queda sin cuota, responde que no hay frase y **la partida sigue igual**.
 
-**Estado:** en desarrollo. El servicio funciona y está probado con una IA simulada; todavía no está publicado.
+**Estado:** publicado. Comenta PPoTE en [Buscer Gaming](https://buscer-gaming.pages.dev).
 
 Java 25 · Spring Boot 4 · Spring AI 2 · Resilience4j · JUnit 5
 
@@ -19,6 +19,8 @@ Una IA gratuita es una dependencia lenta, limitada y que falla. En un juego, ade
 | La frase es larga, rara o inadecuada      | Se descarta (`FILTERED`)                                               |
 | El juego repite una petición              | Recibe la misma respuesta, sin gastar cuota                            |
 | Alguien manda texto para engañar a la IA  | Se rechaza: solo se aceptan valores de una lista cerrada               |
+| La IA dice que ganó quien perdió          | Se descarta (`FILTERED`)                                               |
+| La IA se repite en la partida             | Se le recuerda lo que ya dijo; si empieza igual, se descarta           |
 
 ## Cómo está hecho
 
@@ -53,8 +55,12 @@ curl localhost:8081/v1/comments \
   -H 'X-Project-Key: local' -H 'Content-Type: application/json' \
   -d '{"id":"sala1:3","game":"ppote","moment":"critico",
        "facts":{"winnerGesture":"piedra","winnerElement":"agua",
-                "loserGesture":"tijeras","loserElement":"fuego"}}'
+                "loserGesture":"tijeras","loserElement":"fuego",
+                "reason":"por el gesto y el elemento"},
+       "match":"sala1","voice":{"teasing":"pesada","references":["geek"]}}'
 ```
+
+`match`, `voice` e `history` son opcionales. `voice` es cómo quiere la persona que hable el personaje: un nivel de carrilla y temas para hacer guiños, siempre de las listas de `application.yml`.
 
 Respuestas posibles:
 

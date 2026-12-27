@@ -3,8 +3,10 @@ package com.buscer.caster.project;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
@@ -32,7 +34,7 @@ public class ProjectCatalog {
 			if (!keys.add(project.key())) {
 				throw new IllegalStateException("Dos proyectos comparten clave: " + id);
 			}
-			this.entries.add(new Entry(bytes(project.key()), profileOf(id, project)));
+			this.entries.add(new Entry(bytes(project.key()), ProjectProfile.of(id, project)));
 		});
 	}
 
@@ -48,14 +50,11 @@ public class ProjectCatalog {
 		return Optional.ofNullable(found);
 	}
 
-	private static ProjectProfile profileOf(String id, Project project) {
-		return new ProjectProfile(id, project.dailyLimit(), project.tone(), project.styles(), project.bannedWords(),
-				project.directWords(), project.games());
-	}
-
 	private static void requireDeclaredFacts(String where, Game game) {
-		game.moments().forEach((name, moment) -> {
-			for (String fact : Situations.factsIn(moment.situation())) {
+		Map<String, String> templates = new HashMap<>(Map.of("round", game.round(), "score", game.score()));
+		game.moments().forEach((name, moment) -> templates.put(name, moment.situation()));
+		templates.forEach((name, template) -> {
+			for (String fact : Situations.factsIn(template)) {
 				if (!game.facts().containsKey(fact)) {
 					throw new IllegalStateException(where + "/" + name + " usa un dato sin declarar: " + fact);
 				}

@@ -34,9 +34,9 @@ caster:
   projects:
     buscer-gaming:
       key: ${CASTER_KEY_BUSCER_GAMING:}
-      # Hasta 8 frases por partida: alcanza para unas 125 al día. Una frase gasta cerca de 5 de las
-      # 10,000 unidades diarias gratuitas (cálculo con el precio publicado de Gemma 4, sin medir,
-      # y con instrucciones más cortas que las de ahora).
+      # Hasta 8 frases por partida: alcanza para unas 125 al día. Con el precio publicado de Gemma 4
+      # se calcularon unas 6 de las 10,000 unidades diarias gratuitas por frase, sin medir y con
+      # instrucciones más cortas que las de ahora. Si se acaban, Cloudflare da error y no cobra.
       daily-limit: 1000
       # Una personalidad propia: no nombra ni imita a ningún personaje conocido.
       tone: |
@@ -50,18 +50,91 @@ caster:
         ¿Y así, sin avisar? Yo no me dejaba.
         ¿Tres empates? Aquí alguien está copiando.
         Tenía la partida en la mano. En la mano.
-        No manches, otra vez la misma mano.
+        Otra vez la misma mano. Alguien llame a su mamá.
         Uy, eso ya es personal.
         Yo no digo nada, pero eso pide revancha.
       # A cada frase le toca una al azar: sin esto la IA empieza siempre igual.
       styles:
-        - Echa carrilla sobre cómo salió la jugada.
-        - Mete cizaña entre los dos para que quieran desquitarse.
+        - Echa carrilla sobre cómo salió la jugada, sin preguntas.
+        - Mete cizaña para que quieran desquitarse.
         - Haz una pregunta con malicia sobre la jugada.
-        - Reacciona con sorpresa, como quien no lo puede creer.
-        - Comenta la jugada con ironía seca, sin signos de exclamación.
-        - Exagera la jugada como si fuera el final de una película.
-        - Métete de metiche con tu propia opinión de la jugada.
+        - Reacciona como quien no lo puede creer, en menos de siete palabras.
+        - Comenta la jugada con ironía seca, sin signos de exclamación ni preguntas.
+        - Exagera la jugada con una comparación absurda.
+        - Da un consejo malísimo sobre lo que acaba de pasar.
+        - Inventa una excusa ridícula para quien perdió, o un pretexto si empataron.
+        - Narra la jugada como noticia de última hora.
+        - Búrlate de una de las cartas que jugaron, como si fuera un objeto de verdad.
+      # Lo que la persona escoge en Ajustes. Son listas cerradas: nadie le escribe a la IA.
+      voice:
+        teasing:
+          suave: >-
+            Tu carrilla ahora es suave: ocurrente y cariñosa, más porra que burla.
+          normal: >-
+            Tu carrilla ahora es la de siempre: pícara, entre amigos.
+          pesada: >-
+            Tu carrilla ahora es pesada: descarada, sin piedad con la jugada y con la seguridad de quien perdió. Pica fuerte, pero nunca insultes a la persona.
+        hint: >-
+          Haz un guiño a {tema} para comentar lo que acaba de pasar. Corto, natural y que dé risa aunque
+          alguien no lo conozca. Sin nombrar personajes de ficción actuales, series ni marcas.
+        # Guiños, no citas: lugares comunes que se reconocen sin nombrar personajes, series ni marcas.
+        references:
+          anime:
+            - el capítulo de relleno de un anime
+            - el recuerdo triste que sale a media pelea en un anime
+            - gritar el nombre del ataque antes de lanzarlo
+            - el poder de la amistad, que siempre salva al protagonista
+            - el entrenamiento en la montaña antes de volver más fuerte
+            - la transformación final que tarda tres capítulos
+            - el villano que explica todo su plan antes de perder
+            - el rival que dice que esa no era ni su verdadera fuerza
+            - los que se quedan mirando la pelea y la van explicando
+            - el protagonista que se sienta junto a la ventana
+            - el torneo que nunca se termina
+            - los lentes que brillan cuando alguien tiene un plan
+          geek:
+            - el jefe final de un videojuego
+            - no haber guardado la partida
+            - echarle la culpa al lag
+            - quedarse atorado en el tutorial
+            - sacar un uno en un dado de veinte
+            - el personaje que controla la máquina y repite la misma línea
+            - la actualización que le bajó el poder a tu personaje favorito
+            - el programador que jura que en su máquina sí funciona
+            - apagar y volver a prender para ver si se arregla
+            - el botón de deshacer
+            - pasarse el juego en tiempo récord
+            - el gato de Schrödinger, que gana y pierde a la vez
+            - viajar en el tiempo para corregir una mala decisión
+          cultura:
+            - el caballo de Troya
+            - el talón de Aquiles
+            - Napoleón en Waterloo
+            - el iceberg del Titanic
+            - la manzana de Newton
+            - la torre inclinada de Pisa
+            - David contra Goliat
+            - Ícaro volando muy cerca del sol
+            - la sonrisa de la Mona Lisa
+            - Sherlock Holmes resolviendo lo evidente
+            - Hamlet y su duda
+            - el dinosaurio que vio llegar el meteorito
+            - Don Quijote contra los molinos
+      # Muletillas de la IA: se le piden fuera y, si aun así salen, la frase se descarta.
+      overused:
+        - de verdad
+        - en serio
+        - suerte
+        - por un pelo
+        - por un pelito
+        - el ritmo
+        - no manches
+        - qué oso
+      # Contra la persona: palabras que dirían lo contrario de lo que pasó.
+      contradictions:
+        gana: [te gané, perdiste, gané, te volví a ganar]
+        pierde: [me ganaste, ganaste, me vas a ganar, perdí, me ganas]
+        empata: [me ganaste, ganaste, te gané, gané, perdiste, perdí]
       # Le hablan a una sola persona: solo salen si es la única que lee o si la frase la nombra.
       direct-words:
         - tú
@@ -131,40 +204,53 @@ caster:
             streak: { min: 2, max: 99 }
             ties: { min: 2, max: 99 }
             rounds: { min: 1, max: 99 }
+            # El marcador: rondas ganadas por cada lado, empates y cartas en la mano.
+            firstWon: { min: 0, max: 99 }
+            secondWon: { min: 0, max: 99 }
+            drawn: { min: 0, max: 99 }
+            firstCards: { min: 0, max: 12 }
+            secondCards: { min: 0, max: 12 }
+          # Lo que se cuenta siempre que haya con qué. {gana}, {pierde}, {uno} y {otro} dicen quién.
+          round: >-
+            En esta ronda {gana} jugó {winnerGesture} de {winnerElement} y {pierde} jugó {loserGesture}
+            de {loserElement}. Ganó la ronda {gana}, {reason}. La perdió {pierde}.
+          score: >-
+            Marcador: {uno} lleva {firstWon} rondas ganadas y tiene {firstCards} cartas en la mano;
+            {otro} lleva {secondWon} y tiene {secondCards}. Empates: {drawn}.
           # Opcionales. Los apodos nunca llegan aquí: el juego llena los huecos.
           notes:
-            # Contra la IA el rival es el propio Buscer.
+            # Contra la IA el rival es el propio Buscer. La clave empieza con cómo le fue a la persona.
             versus:
               pierde-facil: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más fácil. Ganaste tú esta ronda y perdió la persona. Perder contigo en fácil no se perdona: échale carrilla doble.
+                Ganaste tú, Buscer; perdió la persona. Juegas en tu nivel más fácil. Perder contigo en fácil no se perdona: carrilla doble.
               empata-facil: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más fácil. Empataron, y ni así te pudo ganar. Échale carrilla.
+                Empataron: nadie ganó y nadie perdió esta ronda. Juegas en tu nivel más fácil. Ni estando tú en fácil te pudo ganar: échale carrilla.
               gana-facil: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más fácil. Perdiste tú esta ronda y ganó la persona. Hazte el que no te dolió: estabas en fácil.
+                Ganó la persona; perdiste tú, Buscer. Juegas en tu nivel más fácil. Hazte el que no te dolió: estabas en fácil.
               pierde-medio: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel medio. Ganaste tú esta ronda y perdió la persona. Pícala para que se desquite.
+                Ganaste tú, Buscer; perdió la persona. Juegas en tu nivel medio. Pica a la persona para que se desquite.
               empata-medio: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel medio. Empataron. Pícala para que se decida.
+                Empataron: nadie ganó y nadie perdió esta ronda. Juegas en tu nivel medio. Pícala para que se decida.
               gana-medio: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel medio. Perdiste tú esta ronda y ganó la persona. Reconócelo a regañadientes.
+                Ganó la persona; perdiste tú, Buscer. Juegas en tu nivel medio. Reconócelo a regañadientes.
               pierde-dificil: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más difícil. Ganaste tú esta ronda y perdió la persona. Carrilla leve: tiene mérito aguantarte en difícil.
+                Ganaste tú, Buscer; perdió la persona. Juegas en tu nivel más difícil. Carrilla leve: tiene mérito aguantarte en difícil.
               empata-dificil: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más difícil. Empataron: te está aguantando. Reconócelo con recelo.
+                Empataron: nadie ganó y nadie perdió esta ronda. Juegas en tu nivel más difícil. Te está aguantando: reconócelo con recelo.
               gana-dificil: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más difícil. Perdiste tú esta ronda y ganó la persona. Te dolió de verdad: haz drama.
+                Ganó la persona; perdiste tú, Buscer. Juegas en tu nivel más difícil. Te dolió: haz drama.
               final-pierde-facil: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más fácil. Ganaste tú la partida y la perdió la persona. Perder contigo en fácil no se perdona: échale carrilla doble y pide otra.
+                Ganaste tú la partida, Buscer; la perdió la persona. Juegas en tu nivel más fácil. Carrilla doble, y pide otra.
               final-gana-facil: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más fácil. Perdiste tú la partida y la ganó la persona. Rétala a jugar contigo en un nivel más alto.
+                La persona ganó la partida; la perdiste tú, Buscer. Juegas en tu nivel más fácil. Reta a la persona a jugar contigo en un nivel más alto.
               final-pierde-medio: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel medio. Ganaste tú la partida y la perdió la persona. Pícala para que pida la revancha.
+                Ganaste tú la partida, Buscer; la perdió la persona. Juegas en tu nivel medio. Pica a la persona para que pida la revancha.
               final-gana-medio: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel medio. Perdiste tú la partida y la ganó la persona. Rétala a jugar contigo en difícil.
+                La persona ganó la partida; la perdiste tú, Buscer. Juegas en tu nivel medio. Reta a la persona a jugar contigo en difícil.
               final-pierde-dificil: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más difícil. Ganaste tú la partida y la perdió la persona. Reconoce que te dio pelea.
+                Ganaste tú la partida, Buscer; la perdió la persona. Juegas en tu nivel más difícil. Reconoce que te dio pelea.
               final-gana-dificil: >-
-                Tú, Buscer, eres el rival de la persona que te lee y juegas en tu nivel más difícil. Perdiste tú la partida y la ganó la persona. Haz drama, felicítala y exige la revancha.
+                La persona ganó la partida; la perdiste tú, Buscer. Juegas en tu nivel más difícil. Haz drama, felicítala y exige la revancha.
             names:
               ambos: >-
                 Hay apodos: para nombrar a quien ganó escribe {ganador}, y a quien perdió, {perdedor}. Escríbelos así, con llaves. Úsalos una vez como mucho.
@@ -172,103 +258,83 @@ caster:
                 Hay apodo para quien ganó: para nombrarlo escribe {ganador}, así, con llaves. Úsalo una vez como mucho.
               perdedor: >-
                 Hay apodo para quien perdió: para nombrarlo escribe {perdedor}, así, con llaves. Úsalo una vez como mucho.
+              persona: >-
+                La persona tiene apodo: para llamarla por su nombre escribe {persona}, así, con llaves. Úsalo una vez como mucho, y no siempre.
+              empate: >-
+                Hay apodos: para nombrar a cada quien escribe {uno} y {otro}, así, con llaves. Úsalos una vez como mucho.
           moments:
             critico:
               recap: "{quien} dio un golpe crítico"
               big: true
               situation: >-
-                Golpe crítico: {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
-                {loserElement} con el gesto y también con el elemento. Quien perdió roba 2 cartas.
+                Fue golpe crítico: {gana} ganó con el gesto y también con el elemento, y {pierde} roba 2 cartas.
             casi:
               recap: "{quien} le quitó al otro lado la victoria cuando le quedaba una carta"
               big: true
               situation: >-
-                ¡Se le escapó! Alguien tenía una sola carta y estaba a nada de ganar la partida,
-                pero perdió la ronda: {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
-                {loserElement} {reason}. La partida sigue.
+                A {pierde} le quedaba una sola carta y estaba a nada de ganar la partida, pero {gana} se lo impidió.
             remontada:
               recap: "{quien} se puso adelante después de ir perdiendo"
               situation: >-
-                Remontada: quien iba atrás ahora va adelante, con {winnerCards} cartas contra
-                {loserCards}. En esta ronda, {winnerGesture} de {winnerElement} le ganó a
-                {loserGesture} de {loserElement} {reason}.
+                Remontada: {gana} iba atrás y ahora va adelante, con {winnerCards} cartas contra {loserCards}.
             ultima:
               recap: "{quien} se quedó con una sola carta"
               situation: >-
-                Momento tenso: a quien ganó la ronda le queda una sola carta. Todavía no gana la
-                partida, pero está muy cerca. En esta ronda, {winnerGesture} de {winnerElement} le
-                ganó a {loserGesture} de {loserElement} {reason}.
+                A {gana} le queda una sola carta: está muy cerca de ganar la partida, pero todavía no la gana.
             racha:
               recap: "{quien} llevaba varias victorias seguidas"
               situation: >-
-                La misma persona ganó {streak} rondas seguidas y la otra no encuentra respuesta. En
-                esta ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
-                {loserElement} {reason}. Van {winnerCards} cartas contra {loserCards}.
+                Con esta, {gana} lleva {streak} rondas ganadas seguidas, y {pierde} no encuentra respuesta.
             primera:
               recap: "{quien} ganó su primera ronda después de mucho intentarlo"
               big: true
               situation: >-
-                ¡Por fin! En {rounds} rondas, quien ganó esta solo había perdido o empatado: es su
-                primera victoria. En esta ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
-                {reason}.
+                ¡Por fin! Van {rounds} rondas y es la primera que gana {gana}: antes solo había perdido o empatado.
             desempate:
               recap: "{quien} rompió una serie de empates"
               situation: >-
-                Se rompió el empate: después de {ties} empates seguidos, por fin alguien ganó. En esta
-                ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
-                {reason}.
+                Se acabó la serie de {ties} empates seguidos: ganó {gana}.
             ayuno:
-              recap: "{quien} iba ganando todas las rondas"
+              recap: "{quien} iba ganando y el otro lado no ganaba ninguna"
               situation: >-
-                Van {rounds} rondas y quien perdió esta todavía no gana ni una. En esta ronda,
-                {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
-                {reason}.
+                Van {rounds} rondas y {pierde} todavía no gana ni una.
             respiro:
               recap: "{quien} cortó una mala racha"
               situation: >-
-                Por fin reaccionó: después de perder {streak} rondas seguidas, ganó esta. En esta
-                ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
-                {reason}. Tiene {winnerCards} cartas y su rival {loserCards}.
+                Reacción: {gana} había perdido {streak} rondas seguidas y ahora ganó. Tiene {winnerCards} cartas y {pierde} tiene {loserCards}.
             monton:
               recap: "{quien} llenó de cartas la mano del otro lado"
               big: true
               situation: >-
-                Otro golpe crítico: quien perdió ya juntó {loserCards} cartas en la mano, y gana quien se queda
-                sin cartas. En esta ronda, {winnerGesture} de {winnerElement} le ganó a
-                {loserGesture} de {loserElement} {reason}.
+                Otro golpe crítico: {pierde} ya juntó {loserCards} cartas en la mano, y gana la partida quien se queda sin cartas.
             empates:
               recap: "hubo varios empates seguidos"
               situation: >-
-                Van {ties} empates seguidos. Nadie logra ganarle al otro.
+                Nadie ganó esta ronda: van {ties} empates seguidos.
             aguante:
-              recap: "hubo un empate cuando todo estaba por acabarse"
+              recap: "hubo un empate cuando a alguien le quedaba una carta"
               situation: >-
-                Empate justo cuando a alguien le quedaba una sola carta. Se salvó la partida y el
-                final tendrá que esperar.
+                Nadie ganó esta ronda: empataron justo cuando a alguien le quedaba una sola carta.
             choque:
               recap: "hubo un empate por choque"
               situation: >-
-                Empate por choque: {gesture} de {element} contra {otherGesture} de {otherElement}.
-                Uno ganó con el gesto y el otro con el elemento, así que se anularon.
+                Nadie ganó esta ronda: {gesture} de {element} contra {otherGesture} de {otherElement}. Un lado ganó el gesto y el otro el elemento, así que se anularon.
             espejo:
               recap: "los dos sacaron la misma carta"
               situation: >-
-                Los dos jugaron exactamente la misma carta: {gesture} de {element}. Empate.
+                Nadie ganó esta ronda: los dos jugaron exactamente la misma carta, {gesture} de {element}.
             barrida:
               big: true
+              end: true
               situation: >-
-                Se acabó la partida y fue una paliza: quien ganó no perdió ni una sola ronda. En la
-                última jugada, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
-                {loserElement} {reason}.
+                Se acabó la partida y fue una paliza: la ganó {gana} sin perder ni una sola ronda.
             epica:
               big: true
+              end: true
               situation: >-
-                Se acabó la partida con una hazaña: quien ganó llegó a ir muy atrás en cartas y le
-                dio la vuelta. En la última jugada, {winnerGesture} de {winnerElement} le ganó a
-                {loserGesture} de {loserElement} {reason}.
+                Se acabó la partida con una hazaña: {gana} llegó a ir muy atrás en cartas, le dio la vuelta y ganó.
             final:
               big: true
+              end: true
               situation: >-
-                Se acabó la partida: alguien se quedó sin cartas y ganó. En la última jugada,
-                {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
-                {reason}.
+                Se acabó la partida: {gana} se quedó sin cartas y ganó.

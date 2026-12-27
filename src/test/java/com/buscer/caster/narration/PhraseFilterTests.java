@@ -10,7 +10,10 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import com.buscer.caster.Profiles;
+import com.buscer.caster.project.Outcome;
 import com.buscer.caster.project.ProjectProfile;
+import com.buscer.caster.project.ProjectProfile.Words;
 import com.buscer.caster.project.Situation;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -18,6 +21,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 class PhraseFilterTests {
 
 	private static final List<String> BANNED = List.of("tú", "estúpido", "la sopa");
+
+	private static final ProjectProfile PROJECT = new ProjectProfile("p", 1, "Tono", List.of(), Profiles.VOICES,
+			new Words(List.of("estúpido"), List.of("te"), List.of("suerte"), Map.of("pierde", List.of("me ganaste"))),
+			Map.of());
 
 	private final PhraseFilter filter = new PhraseFilter();
 
@@ -48,13 +55,30 @@ class PhraseFilterTests {
 	@CsvSource({ "Te ganó la fácil., true, false, true", "Te ganó la fácil., false, false, false",
 			"'{perdedor}, te ganaron.', false, true, true", "Te ganaron., false, true, false",
 			"'{perdedor}, qué pasó.', false, false, false", "'{perdedor}, estúpido.', false, true, false",
-			"'{otro}, qué pasó.', false, true, false" })
+			"'{alguien}, qué pasó.', false, true, false" })
 	void soloLeHablaAAlguienSiSeSabeAQuien(String phrase, boolean solo, boolean named, boolean passes) {
-		ProjectProfile project = new ProjectProfile("p", 1, "Tono", List.of(), List.of("estúpido"), List.of("te"),
-				Map.of());
-		Situation situation = new Situation("juego", "final", true, "Un juego.", "Final.", solo, named);
+		Situation situation = situation(solo ? Outcome.EMPATA : null, named);
 
-		assertThat(this.filter.clean(phrase, project, situation)).isEqualTo(passes ? Optional.of(phrase) : Optional.empty());
+		assertThat(this.filter.clean(phrase, PROJECT, situation, List.of())).isEqualTo(passes ? Optional.of(phrase) : Optional.empty());
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "Otra que me ganaste., PIERDE, false", "Otra que me ganaste., GANA, true",
+			"Pura suerte la tuya., GANA, false" })
+	void noDiceLoContrarioNiUsaMuletillas(String phrase, Outcome outcome, boolean passes) {
+		assertThat(this.filter.clean(phrase, PROJECT, situation(outcome, false), List.of()).isPresent()).isEqualTo(passes);
+	}
+
+	@Test
+	void noEmpiezaComoOtraDeLaMismaPartida() {
+		List<String> said = List.of("¿Y así, sin avisar?");
+
+		assertThat(this.filter.clean("Y así se juega, señores.", PROJECT, situation(null, false), said)).isEmpty();
+		assertThat(this.filter.clean("Así se juega, señores.", PROJECT, situation(null, false), said)).isPresent();
+	}
+
+	private static Situation situation(Outcome outcome, boolean named) {
+		return new Situation("juego", "final", true, "Un juego.", "Final.", outcome, named);
 	}
 
 	@Test

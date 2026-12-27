@@ -30,19 +30,35 @@ public record CasterProperties(@NotNull Duration deadline, @Positive int maxConc
 	 * @param dailyLimit comentarios de IA al día
 	 * @param tone cómo habla el personaje
 	 * @param styles maneras de decirlo; a cada comentario le toca una
+	 * @param voice lo que la persona puede escoger sobre cómo habla
 	 * @param bannedWords palabras que nunca salen, sin importar acentos ni mayúsculas
 	 * @param directWords palabras que le hablan a una persona; solo salen si se sabe a quién
+	 * @param overused muletillas que se le piden fuera y se descartan si salen
+	 * @param contradictions palabras que mentirían, según cómo le fue a la persona contra la IA
 	 */
 	public record Project(@DefaultValue("") String key, @Positive int dailyLimit, @NotBlank String tone,
-			@DefaultValue List<String> styles, @DefaultValue List<String> bannedWords,
-			@DefaultValue List<String> directWords, @NotEmpty Map<String, @Valid Game> games) {
+			@DefaultValue List<String> styles, @DefaultValue Voices voice, @DefaultValue List<String> bannedWords,
+			@DefaultValue List<String> directWords, @DefaultValue List<String> overused,
+			@DefaultValue Map<String, List<String>> contradictions, @NotEmpty Map<String, @Valid Game> games) {
+	}
+
+	/**
+	 * @param teasing instrucción de cada nivel de carrilla
+	 * @param references guiños por tema
+	 * @param hint cómo se pide un guiño, con {@code {tema}} para el que toque
+	 */
+	public record Voices(@DefaultValue Map<String, String> teasing,
+			@DefaultValue Map<String, List<String>> references, @DefaultValue("{tema}") String hint) {
 	}
 
 	/**
 	 * @param about las reglas del juego en pocas frases, para que la IA sepa qué narra
+	 * @param round lo que se cuenta de una ronda ganada, con {@code {gana}} y {@code {pierde}}
+	 * @param score el marcador, con {@code {uno}} y {@code {otro}}; sale si llegan todos sus datos
 	 * @param notes datos opcionales: si llega uno, su texto se suma a lo que pasó
 	 */
 	public record Game(@NotBlank String about, @DefaultValue Map<String, Fact> facts,
+			@DefaultValue("") String round, @DefaultValue("") String score,
 			@DefaultValue Map<String, Map<String, String>> notes,
 			@NotEmpty Map<String, @Valid Moment> moments) {
 	}
@@ -68,10 +84,12 @@ public record CasterProperties(@NotNull Duration deadline, @Positive int maxConc
 
 	/**
 	 * @param big los momentos grandes conservan cuota cuando el día se está acabando
+	 * @param end con este se acaba la partida; en los demás se aclara que sigue
 	 * @param situation lo que pasó, con los datos entre llaves
 	 * @param recap cómo recordarlo más tarde, con {@code {quien}} para quien lo hizo; sin él no se recuerda
 	 */
-	public record Moment(@DefaultValue("false") boolean big, @NotBlank String situation, String recap) {
+	public record Moment(@DefaultValue("false") boolean big, @DefaultValue("false") boolean end,
+			@NotBlank String situation, String recap) {
 	}
 
 }
