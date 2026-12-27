@@ -11,7 +11,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(properties = { "CLOUDFLARE_ACCOUNT_ID=cuenta", "CLOUDFLARE_API_TOKEN=clave-de-prueba",
-		"CASTER_MODEL=modelo-de-prueba" })
+		"CASTER_MODEL=modelo-de-prueba", "caster.warm-up=false" })
 @ActiveProfiles("cloudflare")
 class CloudflareProfileTests {
 

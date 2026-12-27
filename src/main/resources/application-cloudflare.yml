@@ -18,3 +18,7 @@ spring:
         # Un reintento gastaría cuota y llegaría tarde.
         max-retries: 0
         timeout: 2500ms
+
+caster:
+  # Tres llamadas cortas al arrancar: el servicio gratuito despierta lento y la partida no espera.
+  warm-up: true
