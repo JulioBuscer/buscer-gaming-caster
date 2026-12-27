@@ -1,12 +1,16 @@
 package com.buscer.caster.narration;
 
 import java.text.Normalizer;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
 import org.springframework.stereotype.Component;
+
+import com.buscer.caster.project.ProjectProfile;
+import com.buscer.caster.project.Situation;
 
 /** Última revisión antes de que alguien lea la frase. Ante la duda, no pasa. */
 @Component
@@ -28,7 +32,28 @@ public class PhraseFilter {
 
 	private static final Pattern ACCENTS = Pattern.compile("\\p{M}+");
 
-	public Optional<String> clean(String raw, List<String> bannedWords) {
+	/** Los huecos donde el juego pondrá un apodo. */
+	private static final Pattern NAME = Pattern.compile("\\{(ganador|perdedor)}");
+
+	/**
+	 * Hablarle a una persona solo se vale si es la única que lee o si la frase la nombra. Los huecos
+	 * solo pasan si el juego avisó que tiene apodos; si no, las llaves la descartan.
+	 */
+	public Optional<String> clean(String raw, ProjectProfile project, Situation situation) {
+		boolean named = situation.named() && raw != null && NAME.matcher(raw).find();
+		List<String> banned = new ArrayList<>(project.bannedWords());
+		if (!situation.solo() && !named) {
+			banned.addAll(project.directWords());
+		}
+		if (!named) {
+			return clean(raw, banned);
+		}
+		// Se revisa con un apodo cualquiera, y se entrega con sus huecos.
+		return clean(NAME.matcher(raw).replaceAll("Alex"), banned)
+			.map((plain) -> AROUND_QUOTES.matcher(raw.strip()).replaceAll("").strip());
+	}
+
+	Optional<String> clean(String raw, List<String> bannedWords) {
 		if (raw == null) {
 			return Optional.empty();
 		}

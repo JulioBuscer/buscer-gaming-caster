@@ -20,6 +20,12 @@ import com.buscer.caster.project.CasterProperties.Moment;
 @Component
 public class Situations {
 
+	/** Nota que dice cómo le va a la persona contra la IA. */
+	static final String VERSUS = "versus";
+
+	/** Nota que permite usar apodos. */
+	static final String NAMES = "names";
+
 	private static final Pattern PLACEHOLDER = Pattern.compile("\\{(\\w+)}");
 
 	public Situation describe(ProjectProfile project, String gameId, String momentId, Map<String, Object> facts) {
@@ -31,12 +37,29 @@ public class Situations {
 		if (moment == null) {
 			throw new UnknownSituationException("Momento desconocido");
 		}
-		facts.forEach((name, value) -> requireAllowed(game.facts().get(name), value));
-		return new Situation(gameId, momentId, moment.big(), game.about(), fill(moment.situation(), facts));
+		StringBuilder notes = new StringBuilder();
+		facts.forEach((name, value) -> {
+			if (game.notes().containsKey(name)) {
+				notes.append(' ').append(noteFor(game.notes().get(name), value));
+			}
+			else {
+				requireAllowed(game.facts().get(name), value);
+			}
+		});
+		return new Situation(gameId, momentId, moment.big(), game.about(), fill(moment.situation(), facts) + notes,
+				facts.containsKey(VERSUS), facts.containsKey(NAMES));
 	}
 
 	static Set<String> factsIn(String situation) {
 		return PLACEHOLDER.matcher(situation).results().map((match) -> match.group(1)).collect(Collectors.toSet());
+	}
+
+	private static String noteFor(Map<String, String> note, Object value) {
+		String text = (value instanceof String key) ? note.get(key) : null;
+		if (text == null) {
+			throw new UnknownSituationException("Dato no permitido");
+		}
+		return text.strip();
 	}
 
 	private static void requireAllowed(Fact fact, Object value) {

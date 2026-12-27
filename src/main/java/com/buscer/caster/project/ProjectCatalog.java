@@ -50,7 +50,7 @@ public class ProjectCatalog {
 
 	private static ProjectProfile profileOf(String id, Project project) {
 		return new ProjectProfile(id, project.dailyLimit(), project.tone(), project.styles(), project.bannedWords(),
-				project.games());
+				project.directWords(), project.games());
 	}
 
 	private static void requireDeclaredFacts(String where, Game game) {

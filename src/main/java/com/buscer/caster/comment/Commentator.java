@@ -60,7 +60,7 @@ public class Commentator {
 		}
 		try {
 			String raw = this.narrator.narrate(Script.of(project, situation, id));
-			return this.filter.clean(raw, project.bannedWords())
+			return this.filter.clean(raw, project, situation)
 				.map(Comment::spoken)
 				.orElseGet(() -> Comment.silent(Reason.FILTERED));
 		}

@@ -13,13 +13,27 @@ public record Script(String character, String situation) {
 			- Escribe una sola frase, muy corta: entre 5 y 12 palabras.
 			- Español de México sencillo y correcto. Sin groserías.
 			- Habla de lo que acaba de pasar, sin inventar datos.
-			- Te leen los dos jugadores: habla de la jugada o de «ustedes», nunca de «tú» ni «te». No insultes a nadie.
-			- Sin emojis, comillas, saludos ni explicaciones.""";
+			- No insultes a nadie. Sin emojis, comillas, saludos ni explicaciones.
+			""";
+
+	private static final String BOTH_READ = "- Te leen los dos jugadores: habla de la jugada o de «ustedes», nunca de «tú» ni «te».";
+
+	private static final String ONE_READS = "- Te lee una sola persona, la que juega contra la IA: háblale de tú.";
+
+	private static final String NAMED = "- Te leen los dos jugadores. Solo háblale de «tú» a alguien si lo nombras.";
 
 	public static Script of(ProjectProfile project, Situation situation, String id) {
 		String style = project.styleFor(id).map((text) -> "\n\nEsta vez: " + text).orElse("");
-		return new Script(project.tone().strip() + "\n\nEl juego: " + situation.about().strip() + "\n" + RULES,
+		return new Script(project.tone().strip() + "\n\nEl juego: " + situation.about().strip() + "\n" + RULES
+				+ readers(situation),
 				situation.text() + style);
+	}
+
+	private static String readers(Situation situation) {
+		if (situation.solo()) {
+			return ONE_READS;
+		}
+		return situation.named() ? NAMED : BOTH_READ;
 	}
 
 }

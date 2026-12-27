@@ -12,7 +12,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class ScriptTests {
 
-	private static final Situation TIE = new Situation("juego", "empate", false, "Un juego.", "Empate.");
+	private static final Situation TIE = new Situation("juego", "empate", false, "Un juego.", "Empate.", false,
+			false);
 
 	@Test
 	void cadaIdentificadorTieneSuEstilo() {
@@ -27,8 +28,18 @@ class ScriptTests {
 		assertThat(Script.of(project(List.of()), TIE, "sala-1").situation()).isEqualTo("Empate.");
 	}
 
+	@Test
+	void diceQuienLaLee() {
+		Situation solo = new Situation("juego", "final", true, "Un juego.", "Final.", true, false);
+		Situation named = new Situation("juego", "final", true, "Un juego.", "Final.", false, true);
+
+		assertThat(Script.of(project(List.of()), TIE, "a").character()).endsWith("nunca de «tú» ni «te».");
+		assertThat(Script.of(project(List.of()), solo, "a").character()).endsWith("háblale de tú.");
+		assertThat(Script.of(project(List.of()), named, "a").character()).endsWith("si lo nombras.");
+	}
+
 	private static ProjectProfile project(List<String> styles) {
-		return new ProjectProfile("p", 1, "Tono", styles, List.of(), Map.of());
+		return new ProjectProfile("p", 1, "Tono", styles, List.of(), List.of(), Map.of());
 	}
 
 }

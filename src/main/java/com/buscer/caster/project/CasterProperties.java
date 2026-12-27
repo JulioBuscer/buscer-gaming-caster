@@ -31,14 +31,19 @@ public record CasterProperties(@NotNull Duration deadline, @Positive int maxConc
 	 * @param tone cómo habla el personaje
 	 * @param styles maneras de decirlo; a cada comentario le toca una
 	 * @param bannedWords palabras que nunca salen, sin importar acentos ni mayúsculas
+	 * @param directWords palabras que le hablan a una persona; solo salen si se sabe a quién
 	 */
 	public record Project(@DefaultValue("") String key, @Positive int dailyLimit, @NotBlank String tone,
 			@DefaultValue List<String> styles, @DefaultValue List<String> bannedWords,
-			@NotEmpty Map<String, @Valid Game> games) {
+			@DefaultValue List<String> directWords, @NotEmpty Map<String, @Valid Game> games) {
 	}
 
-	/** @param about las reglas del juego en pocas frases, para que la IA sepa qué narra */
+	/**
+	 * @param about las reglas del juego en pocas frases, para que la IA sepa qué narra
+	 * @param notes datos opcionales: si llega uno, su texto se suma a lo que pasó
+	 */
 	public record Game(@NotBlank String about, @DefaultValue Map<String, Fact> facts,
+			@DefaultValue Map<String, Map<String, String>> notes,
 			@NotEmpty Map<String, @Valid Moment> moments) {
 	}
 

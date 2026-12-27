@@ -62,14 +62,15 @@ caster:
         - Comenta la jugada con ironía seca, sin signos de exclamación.
         - Exagera la jugada como si fuera el final de una película.
         - Métete de metiche con tu propia opinión de la jugada.
-      banned-words:
-        # Le hablan a una sola persona, y la frase la leen las dos.
+      # Le hablan a una sola persona: solo salen si es la única que lee o si la frase la nombra.
+      direct-words:
         - tú
         - ti
         - te
         - contigo
         - ganaste
         - perdiste
+      banned-words:
         - amigo
         - amiga
         # Muy coloquiales para un juego familiar.
@@ -129,6 +130,35 @@ caster:
             otherElement: { values: [agua, fuego, planta, neutro] }
             streak: { min: 2, max: 99 }
             ties: { min: 2, max: 99 }
+            rounds: { min: 1, max: 99 }
+          # Opcionales. Los apodos nunca llegan aquí: el juego llena los huecos.
+          notes:
+            versus:
+              pierde-facil: >-
+                Quien perdió es la persona, contra la IA en su nivel más fácil. Eso no se perdona: échale carrilla doble.
+              empata-facil: >-
+                Es una persona contra la IA en su nivel más fácil, y ni así pudo ganarle. Échale carrilla.
+              gana-facil: >-
+                Quien ganó es la persona, contra la IA en su nivel más fácil. Que no presuma tanto: rétala a subir de nivel.
+              pierde-medio: >-
+                Quien perdió es la persona, contra la IA en nivel medio. Pícala para que se desquite.
+              empata-medio: >-
+                Es una persona contra la IA en nivel medio. Pícala para que se decida.
+              gana-medio: >-
+                Quien ganó es la persona, contra la IA en nivel medio. Reconócelo y rétala al nivel difícil.
+              pierde-dificil: >-
+                Quien perdió es la persona, contra la IA en su nivel más difícil. Carrilla leve: reconoce que se atrevió.
+              empata-dificil: >-
+                Es una persona contra la IA en su nivel más difícil, y le está aguantando. Reconócelo.
+              gana-dificil: >-
+                Quien ganó es la persona, contra la IA en su nivel más difícil. Celébralo y échale la carrilla a la IA.
+            names:
+              ambos: >-
+                Hay apodos: para nombrar a quien ganó escribe {ganador}, y a quien perdió, {perdedor}. Escríbelos así, con llaves. Úsalos una vez como mucho.
+              ganador: >-
+                Hay apodo para quien ganó: para nombrarlo escribe {ganador}, así, con llaves. Úsalo una vez como mucho.
+              perdedor: >-
+                Hay apodo para quien perdió: para nombrarlo escribe {perdedor}, así, con llaves. Úsalo una vez como mucho.
           moments:
             critico:
               big: true
@@ -156,6 +186,22 @@ caster:
                 La misma persona ganó {streak} rondas seguidas y la otra no encuentra respuesta. En
                 esta ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de
                 {loserElement} {reason}. Van {winnerCards} cartas contra {loserCards}.
+            primera:
+              big: true
+              situation: >-
+                ¡Por fin! En {rounds} rondas, quien ganó esta solo había perdido o empatado: es su
+                primera victoria. En esta ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
+                {reason}.
+            desempate:
+              situation: >-
+                Se rompió el empate: después de {ties} empates seguidos, por fin alguien ganó. En esta
+                ronda, {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
+                {reason}.
+            ayuno:
+              situation: >-
+                Van {rounds} rondas y quien perdió esta todavía no gana ni una. En esta ronda,
+                {winnerGesture} de {winnerElement} le ganó a {loserGesture} de {loserElement}
+                {reason}.
             respiro:
               situation: >-
                 Por fin reaccionó: después de perder {streak} rondas seguidas, ganó esta. En esta
