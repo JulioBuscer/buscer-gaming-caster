@@ -2,7 +2,7 @@
 
 Comentarista con IA para videojuegos. Un juego le cuenta qué acaba de pasar («piedra de agua venció a tijeras de fuego, golpe crítico») y el servicio responde una frase corta de narrador. Si la IA tarda, falla o se queda sin cuota, responde que no hay frase y **la partida sigue igual**.
 
-**Estado:** publicado. Comenta los dos juegos de [Buscer Gaming](https://buscer-gaming.pages.dev): PPoTE (Piedra, Papel o Tijeras Elemental) y Gato Elemental al cuadrado.
+**Estado:** publicado. Comenta los dos juegos de [Buscer Gaming](https://buscer-gaming.pages.dev): PPoTE (Piedra, Papel o Tijeras Elemental) y Gato Cuadrado Elemental.
 
 Java 25 · Spring Boot 4 · Spring AI 2 · Resilience4j · JUnit 5
 
